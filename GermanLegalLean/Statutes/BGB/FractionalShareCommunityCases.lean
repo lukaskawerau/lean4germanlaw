@@ -29,6 +29,9 @@ def boat : Community := {
   jointlyHeld := .yes
   noDivergentStatute := .yes }
 
+/-- Emil hat seinen hälftigen Anteil am Segelboot (bewegliche Sache, kein § 1010 Abs. 1) an Hanna übertragen. -/
+def boatAfterSale : Community := { boat with shares := .determined [⟨"Dora", 1⟩, ⟨"Hanna", 1⟩] }
+
 /-- Das Haus gehört einer Erbengemeinschaft; das Gesetz ordnet eine Gesamthand an. -/
 def inheritedHouse : Community := { house with object := "Elternhaus Lindenstraße 8", noDivergentStatute := .no }
 
@@ -122,6 +125,7 @@ def headsBenCem := (vote ["Ben", "Cem"]).rules
 def essentialConversion := (vote ["Anna", "Ben"] .yes).rules
 def usageShareCut := (vote ["Anna", "Ben"] .no ["Cem"]).rules
 def usageShareAgreed := (vote ["Anna", "Ben", "Cem"] .no ["Cem"]).rules
+def usageShareStranger := (vote ["Anna", "Ben"] .no ["Zoe"]).rules
 
 theorem majority_is_counted_by_share_size_and_exact_half_fails :
     (vote ["Anna", "Ben"]).yesUnits = 3 ∧ supports majorityAnnaBen "mehrheitsbeschluss-ueber-ordnungsmaessige-verwaltung" ∧
@@ -136,27 +140,31 @@ theorem essential_change_and_usage_share_are_outside_the_majority_power :
     refutes usageShareCut "mehrheitsbeschluss-ueber-ordnungsmaessige-verwaltung" ∧
     supports usageShareCut "nutzungsanteil-nicht-ohne-zustimmung-beeintraechtigt" ∧
     supports usageShareAgreed "mehrheitsbeschluss-ueber-ordnungsmaessige-verwaltung" ∧
-    refutes usageShareAgreed "nutzungsanteil-nicht-ohne-zustimmung-beeintraechtigt" := by
+    refutes usageShareAgreed "nutzungsanteil-nicht-ohne-zustimmung-beeintraechtigt" ∧
+    supports usageShareStranger "mehrheitsbeschluss-ueber-ordnungsmaessige-verwaltung" ∧
+    refutes usageShareStranger "nutzungsanteil-nicht-ohne-zustimmung-beeintraechtigt" := by
   decide
 
-private def demand (regulated equitable : Evidence) : AdministrationDemand :=
+private def demand (regulated equitable : Evidence) (essential : Evidence := .no) : AdministrationDemand :=
   { community := house, claimant := "Cem", measure := "Belegungsplan nach Anteilen", regulatedByAgreementOrResolution := regulated,
-    equitableInInterestOfAll := equitable, essentialChange := .no, impairsUsageShareWithoutConsent := .no, asOf := 4 }
+    equitableInInterestOfAll := equitable, essentialChange := essential, impairsUsageShareWithoutConsent := .no, asOf := 4 }
 
 def demandEquitable := [(demand .no .yes).rule]
 def demandAlreadyRegulated := [(demand .yes .yes).rule]
 def demandDiscretionOpen := [(demand .no .unknown).rule]
+def demandEssentialChange := [(demand .no .yes .yes).rule]
 
 theorem equitable_demand_requires_absence_of_a_regulation :
     supports demandEquitable "verwaltung-nach-billigem-ermessen-verlangen" ∧
     refutes demandAlreadyRegulated "verwaltung-nach-billigem-ermessen-verlangen" ∧
-    leavesOpen demandDiscretionOpen "verwaltung-nach-billigem-ermessen-verlangen" := by
+    leavesOpen demandDiscretionOpen "verwaltung-nach-billigem-ermessen-verlangen" ∧
+    refutes demandEssentialChange "verwaltung-nach-billigem-ermessen-verlangen" := by
   decide
 
 /-! ## § 746 -/
 
 private def successor (arranged : Evidence) : SuccessorBinding :=
-  { community := houseAfterSale, predecessor := "Cem", successor := "Hanna", arrangementMade := arranged,
+  { community := boatAfterSale, predecessor := "Emil", successor := "Hanna", arrangementMade := arranged,
     acquiredBySpecialSuccession := .yes, asOf := 5 }
 
 def successorBound := [(successor .yes).rule]
@@ -165,17 +173,21 @@ def successorNothingArranged := [(successor .no).rule]
 theorem administration_arrangement_binds_the_buyer_of_a_share :
     supports successorBound "verwaltungsregelung-wirkt-fuer-und-gegen-sondernachfolger" ∧
     refutes successorNothingArranged "verwaltungsregelung-wirkt-fuer-und-gegen-sondernachfolger" ∧
-    refutes [{ successor .yes with successor := "Cem" }.rule] "verwaltungsregelung-wirkt-fuer-und-gegen-sondernachfolger" := by
+    refutes [{ successor .yes with successor := "Emil" }.rule] "verwaltungsregelung-wirkt-fuer-und-gegen-sondernachfolger" := by
   decide
 
 /-! ## § 747 -/
 
-def benSellsShare := Disposition.rules { community := house, disposers := ["Ben"], target := .ownShare, asOf := 6 }
+def benSellsShare := Disposition.rules { community := house, disposers := ["Ben"], target := .shareOf "Ben", asOf := 6 }
+def benDisposesCemShare := Disposition.rules { community := house, disposers := ["Ben"], target := .shareOf "Cem", asOf := 6 }
+def strangerDisposesShare := Disposition.rules { community := house, disposers := ["Zoe"], target := .shareOf "Ben", asOf := 6 }
 def wholeWithoutCem := Disposition.rules { community := house, disposers := ["Anna", "Ben"], target := .wholeObject, asOf := 6 }
 def wholeByAll := Disposition.rules { community := house, disposers := ["Anna", "Ben", "Cem"], target := .wholeObject, asOf := 6 }
 
 theorem own_share_freely_but_whole_object_only_jointly :
     supports benSellsShare "verfuegung-ueber-den-eigenen-anteil" ∧
+    refutes benDisposesCemShare "verfuegung-ueber-den-eigenen-anteil" ∧
+    refutes strangerDisposesShare "verfuegung-ueber-den-eigenen-anteil" ∧
     refutes wholeWithoutCem "verfuegung-ueber-den-gegenstand-im-ganzen-nur-gemeinschaftlich" ∧
     supports wholeByAll "verfuegung-ueber-den-gegenstand-im-ganzen-nur-gemeinschaftlich" := by
   decide
@@ -209,23 +221,29 @@ def noticeElapsed := (partition (exclusion := .noticePeriod 6 (some 30)) (ground
 def temporaryExpired := (partition (exclusion := .temporary 30) (ground := .no)).rules
 def clauseAgainstGround := ({ partition (exclusion := .permanent) (ground := .yes) with clauseExcludesImportantGround := true }).rules
 def deathEndsTemporary := ({ partition (exclusion := .temporary 100) (ground := .no) with participantDiedAt := some 20 }).rules
+def deathAfterTemporaryExpired := ({ partition (exclusion := .temporary 30) (ground := .no) with participantDiedAt := some 35 }).rules
 def deathContraryIntent := ({ partition (exclusion := .temporary 100) (ground := .no) with
   participantDiedAt := some 20, contraryIntentOnDeath := .yes }).rules
 def deathPermanent := ({ partition (exclusion := .permanent) (ground := .no) with participantDiedAt := some 20 }).rules
 def successorNoGround := ({ partition (.participant "Hanna") .permanent .no with
-  community := houseAfterSale, claimantIsSpecialSuccessor := true }).rules
+  community := boatAfterSale, claimantIsSpecialSuccessor := true }).rules
 def successorWithGround := ({ partition (.participant "Hanna") .permanent .yes with
-  community := houseAfterSale, claimantIsSpecialSuccessor := true }).rules
+  community := boatAfterSale, claimantIsSpecialSuccessor := true }).rules
 def creditorFinalTitle := ({ partition (.attachingCreditor "Sparkasse Nord" "Ben") .permanent .no with
+  attachment := .yes, titleOnlyProvisionallyEnforceable := .no }).rules
+def creditorCoparticipant := ({ partition (.attachingCreditor "Anna" "Ben") .permanent .no with
   attachment := .yes, titleOnlyProvisionallyEnforceable := .no }).rules
 def creditorProvisionalTitle := ({ partition (.attachingCreditor "Sparkasse Nord" "Ben") .permanent .no with
   attachment := .yes, titleOnlyProvisionallyEnforceable := .yes }).rules
+def strangerPartitionDemand := (partition (.participant "Zoe")).rules
 
 theorem partition_may_be_demanded_at_any_time_and_never_becomes_time_barred :
     supports demandAnyTime "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
     supports demandAnyTime "aufhebungsanspruch-unterliegt-nicht-der-verjaehrung" ∧
     supports temporaryExpired "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
-    supports noticeElapsed "aufhebung-der-gemeinschaft-jederzeit-verlangen" := by
+    supports noticeElapsed "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
+    refutes strangerPartitionDemand "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
+    refutes strangerPartitionDemand "aufhebungsanspruch-unterliegt-nicht-der-verjaehrung" := by
   decide
 
 theorem agreed_exclusion_yields_only_to_an_important_ground :
@@ -243,6 +261,8 @@ theorem agreed_exclusion_yields_only_to_an_important_ground :
 theorem only_a_temporary_exclusion_lapses_on_death_in_doubt :
     supports deathEndsTemporary "ausschluss-auf-zeit-tritt-mit-dem-tod-eines-teilhabers-ausser-kraft" ∧
     supports deathEndsTemporary "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
+    refutes deathAfterTemporaryExpired "ausschluss-auf-zeit-tritt-mit-dem-tod-eines-teilhabers-ausser-kraft" ∧
+    supports deathAfterTemporaryExpired "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
     refutes deathContraryIntent "ausschluss-auf-zeit-tritt-mit-dem-tod-eines-teilhabers-ausser-kraft" ∧
     refutes deathContraryIntent "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
     refutes deathPermanent "ausschluss-auf-zeit-tritt-mit-dem-tod-eines-teilhabers-ausser-kraft" ∧
@@ -255,6 +275,7 @@ theorem special_successor_is_bound_while_attaching_creditor_with_final_title_is_
     supports successorWithGround "aufhebung-aus-wichtigem-grund-trotz-ausschluss" ∧
     supports creditorFinalTitle "pfaendungsglaeubiger-kann-aufhebung-ohne-ruecksicht-auf-ausschluss-verlangen" ∧
     refutes creditorFinalTitle "aufhebung-der-gemeinschaft-jederzeit-verlangen" ∧
+    supports creditorCoparticipant "pfaendungsglaeubiger-kann-aufhebung-ohne-ruecksicht-auf-ausschluss-verlangen" ∧
     refutes creditorProvisionalTitle "pfaendungsglaeubiger-kann-aufhebung-ohne-ruecksicht-auf-ausschluss-verlangen" ∧
     refutes demandAnyTime "pfaendungsglaeubiger-kann-aufhebung-ohne-ruecksicht-auf-ausschluss-verlangen" := by
   decide
@@ -318,6 +339,7 @@ private def roofLoan (from748 : Evidence) : JointDebt :=
 
 def jointDebtSettled := (roofLoan .yes).rules
 def unrelatedJointDebt := (roofLoan .no).rules
+def jointDebtSelfSuccessor := ({ roofLoan .yes with specialSuccessor := some "Anna" }).rules
 
 private def advance (claim : Nat) (based : Evidence := .yes) : ParticipantDebt :=
   { community := house, creditor := "Anna", debtor := "Ben", claimAmount := claim, objectValue := 40000,
@@ -331,7 +353,8 @@ theorem joint_debts_from_748_are_paid_out_of_the_common_object :
     supports jointDebtSettled "gesamtschuld-aus-dem-gemeinschaftlichen-gegenstand-berichtigen" ∧
     supports jointDebtSettled "berichtigung-der-gesamtschuld-gegen-sondernachfolger" ∧
     supports jointDebtSettled "verkauf-zur-berichtigung-der-gesamtschuld-nach-753" ∧
-    refutes unrelatedJointDebt "gesamtschuld-aus-dem-gemeinschaftlichen-gegenstand-berichtigen" := by
+    refutes unrelatedJointDebt "gesamtschuld-aus-dem-gemeinschaftlichen-gegenstand-berichtigen" ∧
+    refutes jointDebtSelfSuccessor "berichtigung-der-gesamtschuld-gegen-sondernachfolger" := by
   decide
 
 theorem participant_claims_are_paid_from_the_debtor_portion_up_to_its_value :
@@ -365,11 +388,13 @@ private def allotment (warrantor : String) (defect : DefectKind := .material) : 
     allocatedAtPartition := .yes, asOf := 70 }
 
 def warrantyEmil := [(allotment "Emil").rule]
+def warrantyEmilLegal := [(allotment "Emil" .legal).rule]
 def warrantyDoraHerself := [(allotment "Dora").rule]
 def warrantyNoDefect := [(allotment "Emil" .none).rule]
 
 theorem other_participants_warrant_pro_rata_but_not_the_allocatee :
     supports warrantyEmil "gewaehrleistung-der-uebrigen-teilhaber-zu-ihrem-anteil" ∧
+    supports warrantyEmilLegal "gewaehrleistung-der-uebrigen-teilhaber-zu-ihrem-anteil" ∧
     refutes warrantyDoraHerself "gewaehrleistung-der-uebrigen-teilhaber-zu-ihrem-anteil" ∧
     refutes warrantyNoDefect "gewaehrleistung-der-uebrigen-teilhaber-zu-ihrem-anteil" := by
   decide
@@ -437,6 +462,9 @@ def package : Package := ⟨"fractional-share-community", "Gemeinschaft nach Bru
   demo "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG"
     "Der Beschluss beeinträchtigt Cems Nutzungsanteil; Cem stimmt zu."
     usageShareAgreed 4,
+  demo "BRG-745-NUTZUNGSANTEIL-NICHTTEILHABER"
+    "Ein in der Liste genannter Nichtteilhaber (Zoe) löst den Schutz des § 745 Abs. 3 S. 2 nicht aus."
+    usageShareStranger 4,
   demo "BRG-745-VERLANGEN-BILLIGES-ERMESSEN"
     "Cem verlangt einen Belegungsplan nach Anteilen; Verwaltung und Benutzung sind nicht geregelt und der Plan entspricht billigem Ermessen."
     demandEquitable 4,
@@ -446,15 +474,24 @@ def package : Package := ⟨"fractional-share-community", "Gemeinschaft nach Bru
   demo "BRG-745-ERMESSEN-UNGEKLAERT"
     "Ob der verlangte Belegungsplan billigem Ermessen entspricht, ist nicht festgestellt."
     demandDiscretionOpen 4,
+  demo "BRG-745-VERLANGEN-WESENTLICHE-VERAENDERUNG"
+    "Cem verlangt nach § 745 Abs. 2 eine Maßnahme, die das Haus wesentlich verändert; § 745 Abs. 3 S. 1 sperrt auch das Verlangen."
+    demandEssentialChange 4,
   demo "BRG-746-SONDERNACHFOLGERIN-GEBUNDEN"
-    "Hanna hat Cems Anteil gekauft; die Teilhaber hatten Verwaltung und Benutzung geregelt."
+    "Hanna hat Emils Anteil am Segelboot gekauft; die Teilhaber hatten Verwaltung und Benutzung geregelt."
     successorBound 5,
   demo "BRG-746-KEINE-REGELUNG"
-    "Hanna hat Cems Anteil gekauft; eine Regelung über Verwaltung und Benutzung besteht nicht."
+    "Hanna hat Emils Anteil am Segelboot gekauft; eine Regelung über Verwaltung und Benutzung besteht nicht."
     successorNothingArranged 5,
   demo "BRG-747-ANTEIL-VERKAUFT"
-    "Ben verfügt allein über seinen Anteil."
+    "Ben verfügt allein über seinen eigenen Anteil."
     benSellsShare 6,
+  demo "BRG-747-FREMDER-ANTEIL"
+    "Ben versucht allein über Cems Anteil zu verfügen."
+    benDisposesCemShare 6,
+  demo "BRG-747-NICHTTEILHABERIN-ANTEIL"
+    "Zoe, die nicht Teilhaberin ist, versucht über Bens Anteil zu verfügen."
+    strangerDisposesShare 6,
   demo "BRG-747-GANZES-OHNE-CEM"
     "Anna und Ben verfügen ohne Cem über das ganze Haus."
     wholeWithoutCem 6,
@@ -494,6 +531,9 @@ def package : Package := ⟨"fractional-share-community", "Gemeinschaft nach Bru
   demo "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT"
     "Die Aufhebung ist bis Marke 100 ausgeschlossen; ein Teilhaber stirbt bei Marke 20; ein abweichender Wille ist nicht festgestellt."
     deathEndsTemporary 40,
+  demo "BRG-750-TOD-NACH-ABLAUF"
+    "Der Ausschluss galt bis Marke 30 und war vor dem Tod bei Marke 35 bereits durch Zeitablauf beendet."
+    deathAfterTemporaryExpired 40,
   demo "BRG-750-ABWEICHENDER-WILLE"
     "Wie zuvor, aber die Teilhaber wollten den Ausschluss ausdrücklich über den Tod hinaus."
     deathContraryIntent 40,
@@ -501,17 +541,23 @@ def package : Package := ⟨"fractional-share-community", "Gemeinschaft nach Bru
     "Die Aufhebung ist für immer ausgeschlossen; ein Teilhaber stirbt."
     deathPermanent 40,
   demo "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND"
-    "Hanna erwarb Cems Anteil; die Aufhebung ist für immer ausgeschlossen; ein wichtiger Grund fehlt."
+    "Hanna erwarb Emils Anteil am Segelboot; die Aufhebung ist für immer ausgeschlossen; ein wichtiger Grund fehlt."
     successorNoGround 40,
   demo "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND"
-    "Hanna erwarb Cems Anteil; die Aufhebung ist für immer ausgeschlossen; ein wichtiger Grund liegt vor."
+    "Hanna erwarb Emils Anteil am Segelboot; die Aufhebung ist für immer ausgeschlossen; ein wichtiger Grund liegt vor."
     successorWithGround 40,
   demo "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL"
     "Die Sparkasse hat Bens Anteil aufgrund eines nicht bloß vorläufig vollstreckbaren Titels gepfändet; die Aufhebung ist ausgeschlossen."
     creditorFinalTitle 40,
+  demo "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN"
+    "Anna hat als Gläubigerin den Anteil ihres Mitteilhabers Ben aufgrund eines endgültigen Titels gepfändet; der Aufhebungsausschluss hindert sie nicht."
+    creditorCoparticipant 40,
   demo "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
     "Die Sparkasse hat Bens Anteil aufgrund eines bloß vorläufig vollstreckbaren Titels gepfändet."
     creditorProvisionalTitle 40,
+  demo "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
+    "Zoe, die nicht Teilhaberin ist, verlangt die Aufhebung der Gemeinschaft; ihr steht kein unverjährbarer Aufhebungsanspruch zu."
+    strangerPartitionDemand 40,
   demo "BRG-752-WEIN-IN-NATUR-UND-LOS"
     "400 gleichartige Flaschen werden in zwei gleiche Teile zerlegt."
     wineInKind 50,
@@ -545,6 +591,9 @@ def package : Package := ⟨"fractional-share-community", "Gemeinschaft nach Bru
   demo "BRG-755-SCHULD-OHNE-748-BEZUG"
     "Die Gesamtschuld steht in keinem Zusammenhang mit Lasten oder Kosten nach § 748."
     unrelatedJointDebt 60,
+  demo "BRG-755-SONDERNACHFOLGER-SELBST"
+    "Anna macht die Berichtigung nach § 755 Abs. 2 gegen sich selbst als Sondernachfolgerin geltend."
+    jointDebtSelfSuccessor 60,
   demo "BRG-756-VORSCHUSS-INNERHALB-DES-ANTEILS"
     "Anna hat für Ben Hauskosten von 5.000 Einheiten vorgestreckt; Bens Viertel am Wert von 40.000 Einheiten beträgt 10.000."
     advanceWithinPortion 60,
@@ -563,6 +612,9 @@ def package : Package := ⟨"fractional-share-community", "Gemeinschaft nach Bru
   demo "BRG-757-SACHMANGEL-NACH-ZUTEILUNG"
     "Das Segelboot wird Dora zugeteilt und hat einen Sachmangel; Emil haftet zu seinem Anteil."
     warrantyEmil 70,
+  demo "BRG-757-RECHTSMANGEL-NACH-ZUTEILUNG"
+    "Das Segelboot wird Dora zugeteilt und ist mit einem Rechtsmangel behaftet; Emil haftet zu seinem Anteil."
+    warrantyEmilLegal 70,
   demo "BRG-757-ZUTEILUNGSEMPFAENGERIN-SELBST"
     "Dora soll sich selbst für den Mangel des ihr zugeteilten Boots Gewähr leisten."
     warrantyDoraHerself 70,

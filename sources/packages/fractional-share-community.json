@@ -70,6 +70,7 @@
             "BRG-741-MITEIGENTUM-ANWENDBAR",
             "BRG-742-ANTEILE-IM-ZWEIFEL-GLEICH",
             "BRG-757-SACHMANGEL-NACH-ZUTEILUNG",
+            "BRG-757-RECHTSMANGEL-NACH-ZUTEILUNG",
             "BRG-757-ZUTEILUNGSEMPFAENGERIN-SELBST",
             "BRG-757-KEIN-MANGEL"
           ],
@@ -223,7 +224,8 @@
             "BRG-745-KOPFMEHRHEIT-OHNE-ANTEILSMEHRHEIT",
             "BRG-745-WESENTLICHE-VERAENDERUNG",
             "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
-            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG"
+            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-NICHTTEILHABER"
           ],
           "premises": [
             "Ordnungsmäßigkeit und Entsprechung zur Beschaffenheit des Gegenstands sind Fallfeststellungen.",
@@ -252,7 +254,8 @@
             "BRG-745-KOPFMEHRHEIT-OHNE-ANTEILSMEHRHEIT",
             "BRG-745-WESENTLICHE-VERAENDERUNG",
             "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
-            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG"
+            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-NICHTTEILHABER"
           ],
           "premises": [
             "Stimmenmehrheit bedeutet mehr als die Hälfte aller Anteilseinheiten; genau die Hälfte genügt nicht.",
@@ -275,7 +278,8 @@
           "caseIds": [
             "BRG-745-VERLANGEN-BILLIGES-ERMESSEN",
             "BRG-745-VERLANGEN-BEREITS-GEREGELT",
-            "BRG-745-ERMESSEN-UNGEKLAERT"
+            "BRG-745-ERMESSEN-UNGEKLAERT",
+            "BRG-745-VERLANGEN-WESENTLICHE-VERAENDERUNG"
           ],
           "premises": [
             "Ob die verlangte Verwaltung und Benutzung nach billigem Ermessen dem Interesse aller Teilhaber entspricht, ist eine Fallfeststellung.",
@@ -294,7 +298,8 @@
             "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationDemand.rule"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.FractionalShareCommunityCases.essential_change_and_usage_share_are_outside_the_majority_power"
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.essential_change_and_usage_share_are_outside_the_majority_power",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.equitable_demand_requires_absence_of_a_regulation"
           ],
           "caseIds": [
             "BRG-745-MEHRHEIT-NACH-ANTEILEN",
@@ -303,9 +308,11 @@
             "BRG-745-WESENTLICHE-VERAENDERUNG",
             "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
             "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-NICHTTEILHABER",
             "BRG-745-VERLANGEN-BILLIGES-ERMESSEN",
             "BRG-745-VERLANGEN-BEREITS-GEREGELT",
-            "BRG-745-ERMESSEN-UNGEKLAERT"
+            "BRG-745-ERMESSEN-UNGEKLAERT",
+            "BRG-745-VERLANGEN-WESENTLICHE-VERAENDERUNG"
           ],
           "premises": [
             "Ob die Maßnahme den Gegenstand wesentlich verändert, ist eine Fallfeststellung."
@@ -319,11 +326,13 @@
           "excerpt": "Das Recht des einzelnen Teilhabers auf einen seinem Anteil entsprechenden Bruchteil der Nutzungen kann nicht ohne seine Zustimmung beeinträchtigt werden.",
           "status": "modeled",
           "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.impairedParticipants",
             "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.impairedConsented",
             "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.rules",
             "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationDemand.rule"
           ],
           "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.non_participant_cannot_invoke_usage_share_protection",
             "GermanLegalLean.BGB.FractionalShareCommunityCases.essential_change_and_usage_share_are_outside_the_majority_power"
           ],
           "caseIds": [
@@ -333,12 +342,14 @@
             "BRG-745-WESENTLICHE-VERAENDERUNG",
             "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
             "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-NICHTTEILHABER",
             "BRG-745-VERLANGEN-BILLIGES-ERMESSEN",
             "BRG-745-VERLANGEN-BEREITS-GEREGELT",
-            "BRG-745-ERMESSEN-UNGEKLAERT"
+            "BRG-745-ERMESSEN-UNGEKLAERT",
+            "BRG-745-VERLANGEN-WESENTLICHE-VERAENDERUNG"
           ],
           "premises": [
-            "Die beeinträchtigten Teilhaber werden namentlich festgestellt; ihre Zustimmung zum Beschluss gilt als Zustimmung zur Beeinträchtigung."
+            "Nur tatsächliche Teilhaber lösen den Schutz des Nutzungsanteils aus; ihre Zustimmung zum Beschluss gilt als Zustimmung zur Beeinträchtigung."
           ]
         }
       ]
@@ -391,13 +402,16 @@
             "GermanLegalLean.BGB.FractionalShareCommunity.Disposition.rules"
           ],
           "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.other_share_disposition_refuted",
             "GermanLegalLean.BGB.FractionalShareCommunityCases.own_share_freely_but_whole_object_only_jointly"
           ],
           "caseIds": [
-            "BRG-747-ANTEIL-VERKAUFT"
+            "BRG-747-ANTEIL-VERKAUFT",
+            "BRG-747-FREMDER-ANTEIL",
+            "BRG-747-NICHTTEILHABERIN-ANTEIL"
           ],
           "premises": [
-            "Ein einzelner Teilhaber verfügt über seinen eigenen Anteil; die Wirksamkeit des Verfügungsgeschäfts im Übrigen ist nicht Teil dieses Pakets."
+            "Ein einzelner Teilhaber verfügt über seinen eigenen Anteil; die Verfügung über den Anteil eines anderen Teilhabers oder durch Nichtteilhaber wird verneint. Die Wirksamkeit des Verfügungsgeschäfts im Übrigen ist nicht Teil dieses Pakets."
           ]
         },
         {
@@ -495,12 +509,15 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
             "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
             "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
-            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+            "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
             "Zeitpunkte sind geordnete Marken einer synthetischen Fallakte; ein Ausschluss auf Zeit wirkt bis vor die vereinbarte Endmarke, eine Kündigungsfrist bis vor Kündigungsmarke plus Frist."
@@ -531,12 +548,15 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
             "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
             "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
-            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+            "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
             "Ob ein wichtiger Grund vorliegt, ist eine Fallfeststellung; ein ungeklärter wichtiger Grund lässt die Ableitung offen."
@@ -567,12 +587,15 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
             "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
             "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
-            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+            "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
             "Kündigungsmarke und Fristlänge sind festgestellt; ohne erklärte Kündigung gilt die Frist als nicht abgelaufen."
@@ -602,12 +625,15 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
             "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
             "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
-            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+            "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
             "Modelliert ist der Fall, dass die Vereinbarung die Aufhebung auch bei wichtigem Grund ausschließt oder beschränkt; die Aufhebung aus wichtigem Grund bleibt dann möglich.",
@@ -637,6 +663,7 @@
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.FractionalShareCommunity.permanent_exclusion_survives_death",
+            "GermanLegalLean.BGB.FractionalShareCommunity.death_after_temporary_expiry_does_not_trigger_750",
             "GermanLegalLean.BGB.FractionalShareCommunityCases.only_a_temporary_exclusion_lapses_on_death_in_doubt"
           ],
           "caseIds": [
@@ -649,15 +676,18 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
             "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
             "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
-            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+            "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
-            "Nur ein festgestellter abweichender Wille verdrängt die Zweifelsregel; ein unbekannter oder streitiger Wille lässt die Vereinbarung außer Kraft treten.",
+            "Nur ein festgestellter abweichender Wille verdrängt die Zweifelsregel; ein unbekannter oder streitiger Wille lässt die Vereinbarung außer Kraft treten, sofern der Tod vor Ablauf der vereinbarten Zeit eintritt.",
             "Ein Ausschluss für immer und eine bloße Kündigungsfrist fallen nicht unter § 750."
           ]
         }
@@ -693,12 +723,15 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
             "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
             "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
-            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+            "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
             "Der Erwerb des Anteils durch Sondernachfolge ist festgestellt.",
@@ -729,12 +762,15 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
             "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
             "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
-            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+            "BRG-751-PFAENDUNG-DURCH-MITTEILHABERIN",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
             "Die erwirkte Pfändung und die Art der Vollstreckbarkeit des Titels sind Fallfeststellungen; das Pfändungsverfahren nach der ZPO ist nicht modelliert."
@@ -993,7 +1029,8 @@
           ],
           "caseIds": [
             "BRG-755-DACHDARLEHEN-AUS-GEGENSTAND",
-            "BRG-755-SCHULD-OHNE-748-BEZUG"
+            "BRG-755-SCHULD-OHNE-748-BEZUG",
+            "BRG-755-SONDERNACHFOLGER-SELBST"
           ],
           "premises": [
             "Gesamtschuldnerische Haftung, Bezug zu § 748 und das Verlangen bei der Aufhebung sind Fallfeststellungen."
@@ -1012,12 +1049,14 @@
             "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.rules"
           ],
           "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.joint_debt_successor_claim_requires_other_participant",
             "GermanLegalLean.BGB.FractionalShareCommunityCases.joint_debts_from_748_are_paid_out_of_the_common_object",
             "GermanLegalLean.BGB.FractionalShareCommunityCases.participant_claim_reaches_the_special_successor"
           ],
           "caseIds": [
             "BRG-755-DACHDARLEHEN-AUS-GEGENSTAND",
             "BRG-755-SCHULD-OHNE-748-BEZUG",
+            "BRG-755-SONDERNACHFOLGER-SELBST",
             "BRG-756-VORSCHUSS-INNERHALB-DES-ANTEILS",
             "BRG-756-FORDERUNG-UEBERSTEIGT-ANTEIL",
             "BRG-756-PRIVATDARLEHEN",
@@ -1046,6 +1085,7 @@
           "caseIds": [
             "BRG-755-DACHDARLEHEN-AUS-GEGENSTAND",
             "BRG-755-SCHULD-OHNE-748-BEZUG",
+            "BRG-755-SONDERNACHFOLGER-SELBST",
             "BRG-756-VORSCHUSS-INNERHALB-DES-ANTEILS",
             "BRG-756-FORDERUNG-UEBERSTEIGT-ANTEIL",
             "BRG-756-PRIVATDARLEHEN",
@@ -1146,6 +1186,7 @@
           ],
           "caseIds": [
             "BRG-757-SACHMANGEL-NACH-ZUTEILUNG",
+            "BRG-757-RECHTSMANGEL-NACH-ZUTEILUNG",
             "BRG-757-ZUTEILUNGSEMPFAENGERIN-SELBST",
             "BRG-757-KEIN-MANGEL"
           ],
@@ -1185,10 +1226,12 @@
             "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
             "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
             "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-TOD-NACH-ABLAUF",
             "BRG-750-ABWEICHENDER-WILLE",
             "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
             "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
-            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND"
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-758-NICHTTEILHABERIN-AUFHEBUNG"
           ],
           "premises": [
             "Erfasst ist nur der Anspruch auf Aufhebung; Ansprüche aus der durchgeführten Teilung können verjähren und sind nicht Teil dieses Pakets."
@@ -1203,6 +1246,6 @@
     "Unbestimmte Rechtsbegriffe und Wertungen bleiben ausdrückliche Fallfeststellungen: ordnungsmäßige Verwaltung, billiges Ermessen, wesentliche Veränderung, Beeinträchtigung des Mitgebrauchs oder des Nutzungsanteils, notwendige Erhaltungsmaßregel, wichtiger Grund, Teilbarkeit in Natur ohne Wertminderung, Unstatthaftigkeit der Drittveräußerung und Einziehbarkeit einer Forderung.",
     "Verfahrensrecht und Anschlussnormen werden nicht ausgewertet: Pfandverkauf (§§ 1235 ff.), ZVG, Pfändung nach der ZPO, Kaufgewährleistung (§§ 437 ff.), Verfügungen Nichtberechtigter und die Teilnichtigkeit nach § 139.",
     "Zeitpunkte sind geordnete Marken einer synthetischen Fallakte. Die zeitliche Anwendbarkeit der gepinnten Fassung auf einen realen Fall ist nicht geprüft.",
-    "Die Modellierung ist nicht fachjuristisch validiert. Sie wurde von Claude Opus 5.5 (Anthropic) erstellt und nur durch die lokal ausgeführten automatischen Prüfungen abgesichert."
+    "Die Modellierung ist nicht fachjuristisch validiert; sie wurde nur durch die lokal ausgeführten automatischen Prüfungen abgesichert."
   ]
 }

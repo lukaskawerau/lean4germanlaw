@@ -240,7 +240,11 @@ def Resolution.yesUnits (r : Resolution) : Nat := r.community.unitsFor r.votesFo
 /-- § 745 Abs. 1 S. 2: Mehrheit nach der Größe der Anteile, also mehr als die Hälfte aller Einheiten. -/
 def Resolution.majority (r : Resolution) : Bool := r.community.total < 2 * r.yesUnits
 
-def Resolution.impairedConsented (r : Resolution) : Bool := r.usageShareImpaired.all r.votesFor.contains
+def Resolution.impairedParticipants (r : Resolution) : List String :=
+  r.usageShareImpaired.filter r.community.includes
+
+def Resolution.impairedConsented (r : Resolution) : Bool :=
+  r.impairedParticipants.all r.votesFor.contains
 
 def Resolution.rules (r : Resolution) : List (Branch String) :=
   let c := r.community
@@ -265,7 +269,7 @@ def Resolution.rules (r : Resolution) : List (Branch String) :=
     [usageShareSource]
     (.all [c.scope,
       .check "Der Beschluss beeinträchtigt den Nutzungsanteil mindestens eines nicht zustimmenden Teilhabers"
-        (!r.usageShareImpaired.isEmpty && !r.impairedConsented)])
+        (!r.impairedParticipants.isEmpty && !r.impairedConsented)])
     (some r.asOf)]
 
 structure AdministrationDemand where
@@ -321,7 +325,8 @@ def SuccessorBinding.rule (r : SuccessorBinding) : Branch String :=
 /-! ## § 747 Verfügungen -/
 
 inductive DispositionTarget where
-  | ownShare | wholeObject
+  | shareOf (owner : String)
+  | wholeObject
   deriving Repr, BEq
 
 structure Disposition where
@@ -333,11 +338,13 @@ structure Disposition where
 
 def Disposition.ownShareRule (r : Disposition) : Branch String :=
   let c := r.community
-  emit "verfuegung-ueber-den-eigenen-anteil" (c.object ++ " / Anteil")
+  let owner := match r.target with | .shareOf who => who | .wholeObject => ""
+  let subject := if owner.isEmpty then c.object ++ " / Anteil" else c.object ++ " / Anteil " ++ owner
+  emit "verfuegung-ueber-den-eigenen-anteil" subject
     "Der Teilhaber kann über seinen Anteil verfügen."
     [shareDispositionSource]
-    (.all [c.scope, .check "Ein einzelner Teilhaber verfügt über seinen eigenen Anteil"
-      (r.target == .ownShare && r.disposers.length == 1 && r.disposers.all c.includes)])
+    (.all [c.scope, .check "Der verfügende Teilhaber verfügt über seinen eigenen Anteil"
+      (r.target == .shareOf owner && c.includes owner && r.disposers == [owner])])
     (some r.asOf)
 
 def Disposition.wholeObjectRule (r : Disposition) : Branch String :=
@@ -351,7 +358,7 @@ def Disposition.wholeObjectRule (r : Disposition) : Branch String :=
 
 def Disposition.rules (r : Disposition) : List (Branch String) :=
   match r.target with
-  | .ownShare => [r.ownShareRule]
+  | .shareOf _ => [r.ownShareRule]
   | .wholeObject => [r.wholeObjectRule]
 
 /-! ## § 748 Lasten und Kosten -/
@@ -435,10 +442,11 @@ structure PartitionDemand where
 
 namespace PartitionDemand
 
-/-- § 750: Ein Ausschluss auf Zeit tritt im Zweifel mit dem Tod eines Teilhabers außer Kraft. -/
+/-- § 750: Ein Ausschluss auf Zeit tritt im Zweifel mit dem Tod eines Teilhabers außer Kraft,
+    sofern der Tod vor Ablauf der vereinbarten Zeit eintritt. -/
 def lapsedByDeath (r : PartitionDemand) : Bool :=
   match r.exclusion, r.participantDiedAt with
-  | .temporary _, some died => died ≤ r.demandAt && r.contraryIntentOnDeath != .yes
+  | .temporary untilTick, some died => died < untilTick && died ≤ r.demandAt && r.contraryIntentOnDeath != .yes
   | _, _ => false
 
 def exclusionInForce (r : PartitionDemand) : Bool :=
@@ -468,8 +476,8 @@ def creditorGuard (r : PartitionDemand) : Guard :=
   match r.claimant with
   | .participant _ => .check "Der Anspruchsteller ist Pfändungsgläubiger eines Teilhabers" false
   | .attachingCreditor creditor debtor => .all [
-    .check "Der Gläubiger ist bezeichnet und der Schuldner ist Teilhaber"
-      (!creditor.isEmpty && r.community.includes debtor && !r.community.includes creditor),
+    .check "Der Gläubiger ist bezeichnet, vom Schuldner verschieden und der Schuldner ist Teilhaber"
+      (!creditor.isEmpty && r.community.includes debtor && creditor != debtor),
     fact creditorSource "Der Gläubiger hat die Pfändung des Anteils dieses Teilhabers erwirkt" r.attachment,
     .deny (fact creditorSource "Der Schuldtitel ist bloß vorläufig vollstreckbar" r.titleOnlyProvisionallyEnforceable)]
 
@@ -493,7 +501,7 @@ def rules (r : PartitionDemand) : List (Branch String) :=
       fact importantGroundSource "Ein wichtiger Grund liegt vor" r.importantGround]) time,
    emit "aufhebung-aus-wichtigem-grund-ohne-einhaltung-der-kuendigungsfrist" subject
     "Der Teilhaber kann die Aufhebung ohne Einhaltung der vereinbarten Kündigungsfrist verlangen, weil ein wichtiger Grund vorliegt."
-    ([noticeSource] ++ r.successorSources)
+    ([noticeSource] ++ r.successorSources ++ (if r.clauseExcludesImportantGround then [contraryAgreementSource] else []))
     (.all [c.scope, r.participantGuard,
       .check "Eine vereinbarte Kündigungsfrist ist im Zeitpunkt des Verlangens nicht abgelaufen"
         (r.exclusion.isNoticePeriod && r.exclusionInForce),
@@ -507,15 +515,18 @@ def rules (r : PartitionDemand) : List (Branch String) :=
     "Die Vereinbarung über den Ausschluss der Aufhebung auf Zeit ist mit dem Tod eines Teilhabers außer Kraft getreten."
     [deathSource]
     (.all [c.scope, .check "Die Aufhebung ist auf Zeit ausgeschlossen" r.exclusion.isTemporary,
-      .check "Ein Teilhaber ist bis zum Verlangen verstorben"
-        (match r.participantDiedAt with | some died => died ≤ r.demandAt | none => false),
+      .check "Ein Teilhaber ist vor Ablauf des Ausschlusses auf Zeit und bis zum Verlangen verstorben"
+        (match r.exclusion, r.participantDiedAt with
+         | .temporary untilTick, some died => died < untilTick && died ≤ r.demandAt
+         | _, _ => false),
       .deny (fact deathSource "Ein abweichender Wille der Teilhaber für den Todesfall ist festgestellt" deathConfirmed)]) time,
    emit "ausschluss-oder-kuendigungsfrist-wirkt-gegen-sondernachfolger" subject
     "Die Vereinbarung über den Ausschluss der Aufhebung oder die Kündigungsfrist wirkt für und gegen den Sondernachfolger."
     [successorExclusionSource]
     (.all [c.scope, r.participantGuard,
       .check "Der Anspruchsteller hat seinen Anteil als Sondernachfolger erworben" r.claimantIsSpecialSuccessor,
-      .check "Die Teilhaber haben die Aufhebung ausgeschlossen oder eine Kündigungsfrist bestimmt" r.exclusion.isAgreed]) time,
+      .check "Eine vereinbarte Ausschluss- oder Kündigungsregelung wirkt im Zeitpunkt des Verlangens"
+        (r.exclusion.isAgreed && r.exclusionInForce)]) time,
    emit "pfaendungsglaeubiger-kann-aufhebung-ohne-ruecksicht-auf-ausschluss-verlangen" subject
     "Der Pfändungsgläubiger kann ohne Rücksicht auf die Vereinbarung die Aufhebung der Gemeinschaft verlangen."
     [creditorSource] (.all [c.scope, r.creditorGuard]) time] ++
@@ -573,6 +584,7 @@ def rules (r : PartitionMethod) : List (Branch String) :=
   let c := r.community
   let time := some r.asOf
   let requester := r.repeatRequestedBy.getD ""
+  let requesterSubject := if requester.isEmpty then c.object else c.object ++ " / " ++ requester
   [emit "aufhebung-durch-teilung-in-natur" c.object
     "Die Aufhebung erfolgt durch Teilung in Natur."
     [naturalDivisionSource] (.all [r.base, r.inKind]) time,
@@ -589,12 +601,12 @@ def rules (r : PartitionMethod) : List (Branch String) :=
    emit "versteigerung-unter-den-teilhabern" c.object
     "Der Gegenstand ist unter den Teilhabern zu versteigern."
     [internalAuctionSource] (.all [r.saleRoute, r.barred]) time,
-   emit "wiederholung-des-erfolglosen-verkaufs-verlangen" (c.object ++ " / " ++ requester)
+   emit "wiederholung-des-erfolglosen-verkaufs-verlangen" requesterSubject
     "Der Teilhaber kann die Wiederholung des erfolglosen Verkaufsversuchs verlangen."
     [repeatSaleSource]
     (.all [r.saleRoute, .check "Ein Teilhaber verlangt die Wiederholung" (c.includes requester),
       fact repeatSaleSource "Der Versuch, den Gegenstand zu verkaufen, hatte keinen Erfolg" r.firstSaleFailed]) time,
-   emit "kosten-des-misslungenen-wiederholten-versuchs-traegt-der-verlangende" (c.object ++ " / " ++ requester)
+   emit "kosten-des-misslungenen-wiederholten-versuchs-traegt-der-verlangende" requesterSubject
     "Der Teilhaber, der die Wiederholung verlangt hat, trägt die Kosten des misslungenen wiederholten Versuchs."
     [repeatSaleSource]
     (.all [r.saleRoute, .check "Ein Teilhaber verlangt die Wiederholung" (c.includes requester),
@@ -641,13 +653,15 @@ def rules (r : JointDebt) : List (Branch String) :=
   let c := r.community
   let subject := c.object ++ " / " ++ r.debt
   let successor := r.specialSuccessor.getD ""
+  let successorSubject := if successor.isEmpty then subject else subject ++ " / " ++ successor
   [emit "gesamtschuld-aus-dem-gemeinschaftlichen-gegenstand-berichtigen" subject
     "Der Teilhaber kann verlangen, dass die Schuld aus dem gemeinschaftlichen Gegenstand berichtigt wird."
     [jointDebtSource] r.base (some r.asOf),
-   emit "berichtigung-der-gesamtschuld-gegen-sondernachfolger" (subject ++ " / " ++ successor)
+   emit "berichtigung-der-gesamtschuld-gegen-sondernachfolger" successorSubject
     "Der Anspruch auf Berichtigung kann auch gegen den Sondernachfolger geltend gemacht werden."
     [jointDebtSuccessorSource]
-    (.all [r.base, .check "Der Sondernachfolger ist Teilhaber" (c.includes successor),
+    (.all [r.base, .check "Der Sondernachfolger ist Teilhaber und vom Anspruchsteller verschieden"
+        (c.includes successor && successor != r.claimant),
       fact jointDebtSuccessorSource "Der Sondernachfolger hat den Anteil durch Sondernachfolge erworben" r.successorAcquiredShare])
     (some r.asOf),
    emit "verkauf-zur-berichtigung-der-gesamtschuld-nach-753" subject
@@ -845,6 +859,59 @@ theorem partition_claim_independent_of_elapsed_time (r : PartitionDemand) (years
 theorem participant_debt_settlement_bounded (r : ParticipantDebt) :
     r.settlement ≤ r.claimAmount ∧ r.settlement ≤ r.debtorPortion :=
   ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+
+/-- § 745 Abs. 3 S. 2: Nichtteilhaber lösen den Schutz des Nutzungsanteils nicht aus. -/
+theorem non_participant_cannot_invoke_usage_share_protection (r : Resolution)
+    (h : r.usageShareImpaired.all (fun name => !r.community.includes name) = true) :
+    r.impairedParticipants = [] ∧ r.impairedConsented = true := by
+  have hempty : r.impairedParticipants = [] := by
+    unfold Resolution.impairedParticipants
+    generalize r.usageShareImpaired = xs at h ⊢
+    induction xs with
+    | nil => rfl
+    | cons x rest ih =>
+      simp only [List.all_cons, Bool.and_eq_true, Bool.not_eq_true'] at h
+      simp only [List.filter_cons, h.1]
+      exact ih h.2
+  exact ⟨hempty, by simp [Resolution.impairedConsented, hempty]⟩
+
+/-- § 747 S. 1: Kein Teilhaber kann allein über den Anteil eines anderen Teilhabers verfügen. -/
+theorem other_share_disposition_refuted (d : Disposition) (owner : String)
+    (ht : d.target = .shareOf owner) (hne : d.disposers ≠ [owner]) :
+    d.ownShareRule.guard.established false = true := by
+  have hcheck : (d.target == .shareOf owner && d.community.includes owner && d.disposers == [owner]) = false := by
+    have hneq : (d.disposers == [owner]) = false := beq_false_of_ne hne
+    simp [hneq]
+  apply all_refuted_of_mem
+    (g := .check "Der verfügende Teilhaber verfügt über seinen eigenen Anteil"
+      (d.target == .shareOf owner && d.community.includes owner && d.disposers == [owner]))
+  · simp [Disposition.ownShareRule, emit, ht]
+  · simp [hcheck, Guard.check, Guard.established]
+
+/-- § 750: Stirbt ein Teilhaber erst nach Ablauf eines Ausschlusses auf Zeit, greift § 750 nicht mehr. -/
+theorem death_after_temporary_expiry_does_not_trigger_750 (r : PartitionDemand)
+    (untilTick died : Tick) (he : r.exclusion = .temporary untilTick)
+    (hd : r.participantDiedAt = some died) (hafter : untilTick ≤ died) :
+    r.lapsedByDeath = false := by
+  unfold PartitionDemand.lapsedByDeath
+  rw [he, hd]
+  simp [Nat.not_lt.mpr hafter]
+
+/-- § 755 Abs. 2: Der Anspruch auf Berichtigung einer Gesamtschuld richtet sich nicht gegen den Anspruchsteller selbst. -/
+theorem joint_debt_successor_claim_requires_other_participant (r : JointDebt)
+    (hsame : r.specialSuccessor = some r.claimant) :
+    ∀ b ∈ r.rules, b.id = "berichtigung-der-gesamtschuld-gegen-sondernachfolger" →
+      b.guard.established false = true := by
+  intro b hb hid
+  simp only [JointDebt.rules, emit, List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl
+  · simp at hid
+  · apply all_refuted_of_mem
+      (g := .check "Der Sondernachfolger ist Teilhaber und vom Anspruchsteller verschieden"
+        (r.community.includes (r.specialSuccessor.getD "") && (r.specialSuccessor.getD "") != r.claimant))
+    · simp
+    · simp [hsame, Guard.check, Guard.established]
+  · simp at hid
 
 /-- § 757: Der Zuteilungsempfänger leistet sich selbst keine Gewähr. -/
 theorem allocatee_owes_itself_no_warranty (r : Warranty) (same : r.warrantor = r.allocatee) :
