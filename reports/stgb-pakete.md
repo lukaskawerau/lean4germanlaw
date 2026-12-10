@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-70 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 187 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 42 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 42 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+97 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 258 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 65 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 65 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 135 Beweisterme und 185 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 196 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 178 Beweisterme und 299 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 288 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 194 der 258 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 4 | 402 |
+| 2 · Besonderer Teil | 406 | 31 | 375 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -44,6 +44,37 @@ Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-24-voluntariness-open` | Warum der Täter aufgehört hat, ist nicht festgestellt. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 1 | 1 |
 | `stgb-24-2-accomplice-leaves` | Ein Mittäter beim Raub geht einfach nach Hause, die anderen machen weiter. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 2 | 0 |
 | `stgb-24-2-accomplice-prevents` | Der Mittäter warnt die Polizei, die den Raub verhindert. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Der Zurücktretende wird wegen Versuchs nicht bestraft | 1 | 0 |
+
+## Körperverletzung, gefährliche und schwere Körperverletzung, fahrlässige Körperverletzung und Strafantrag nach §§ 223, 224, 226, 229, 230 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/bodily-harm.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/BodilyHarm.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 223 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 224 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 226 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 229 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 230 | 2 | 2 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Vorsatz, Fahrlässigkeit, Begehungsweisen des § 224 und Folgen des § 226 sind Eingaben; die Folgen werden nur nach Nummern unterschieden.
+- Die Fahrlässigkeit hinsichtlich der schweren Folge (§ 18) ist Eingabe; Körperverletzung mit Todesfolge (§ 227), Einwilligung (§ 228) und Misshandlung von Schutzbefohlenen (§ 225) sind nicht modelliert.
+- Der Übergang des Antragsrechts beim Tod (§ 230 Abs. 1 Satz 2) und kirchliche Amtsträger (§ 230 Abs. 2 Satz 2) sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-223-slap` | Ohrfeige mit Rötung. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-230-public-interest` | Ohrfeige, die Staatsanwaltschaft bejaht das öffentliche Interesse. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+| `stgb-230-2-police` | Ohrfeige gegen einen Polizeibeamten im Dienst. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt · Auch der Dienstvorgesetzte kann den Antrag stellen | 3 | 0 |
+| `stgb-223-attempt` | Der Schlag verfehlt das Opfer. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-224-knife` | Stich mit einem Messer in den Arm. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 4 | 0 |
+| `stgb-224-less-severe` | Schlag mit einem Stock, minder schwerer Fall. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 4 | 0 |
+| `stgb-226-eye` | Messerstich, das Opfer verliert das Sehvermögen auf einem Auge. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Schwere Körperverletzung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 3 | 0 |
+| `stgb-226-2-intended` | Der Täter sticht gezielt ins Auge, um es zu zerstören. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Schwere Körperverletzung: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-226-unforeseeable` | Die Erblindung war für den Täter nicht vorhersehbar. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 4 | 0 |
+| `stgb-229-cyclist` | Ein Radfahrer übersieht einen Fußgänger und verletzt ihn. | Fahrlässige Körperverletzung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
 
 ## Tateinheit, Tatmehrheit und Gesamtstrafe nach §§ 52–55 StGB
 
@@ -215,6 +246,122 @@ Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-7-2-2-extradited` | Der Ausländer wird ausgeliefert. | — | 2 | 0 |
 | `stgb-7-domestic` | Die Tat wurde im Inland begangen; § 3 ist einschlägig. | — | 2 | 0 |
 
+## Urkundenfälschung und Fälschung technischer Aufzeichnungen nach §§ 267, 268 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/forgery.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Forgery.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 267 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 268 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Urkundenqualität, Täuschung im Rechtsverkehr, Tathandlungen, Regelbeispiele und Bandenmerkmale sind Eingaben; Echtheit, Aussteller und Beweisfunktion werden nicht gesondert geprüft.
+- Die Regelbeispiele des § 267 Abs. 3 Satz 2 Nr. 1 bis 4 werden als Nummernliste eingegeben; eine Geringwertigkeitsklausel besteht nicht.
+- Bei § 268 Abs. 5 gelten § 267 Abs. 3 und 4 entsprechend (Modellannahme: dieselbe Prüfung auf die technische Aufzeichnung angewandt). Die Bande muss nach § 267 Abs. 4 auf Straftaten der §§ 263 bis 264 oder 267 bis 269 gerichtet sein; dies ist Eingabe.
+- Der Versuch wird als nicht vollendete Tat mit unmittelbarem Ansetzen modelliert; Rücktritt (§ 24) und §§ 269, 270 sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-267-fake-contract` | Der Täter stellt einen Vertrag mit fremder Unterschrift her, um ihn im Rechtsverkehr vorzulegen. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-alter-certificate` | Eine echte Bescheinigung wird nachträglich in den Noten verändert und bei der Bewerbung vorgelegt. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-use-fake-licence` | Der Täter legt bei einer Kontrolle einen gefälschten Führerschein vor. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-2-attempt` | Der Täter setzt zur Herstellung der Urkunde an, wird aber vorher gestört. | Versuchte Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-3-commercial` | Der Täter fälscht gewerbsmäßig Verträge. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Urkundenfälschung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 1 | 0 |
+| `stgb-267-4-gang` | Eine Bande fälscht gewerbsmäßig Ausweispapiere. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Urkundenfälschung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßige Bandenurkundenfälschung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 0 | 0 |
+| `stgb-267-no-intent-to-deceive` | Die Fälschung entsteht als Requisite für einen Film, ohne Täuschung im Rechtsverkehr. | — | 3 | 0 |
+| `stgb-267-copy-no-document` | Eine einfache Fotokopie hat keine Urkundenqualität. | — | 3 | 0 |
+| `stgb-268-tachograph` | Die Aufzeichnung eines Fahrtenschreibers wird verfälscht und der Behörde vorgelegt. | Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-268-3-interference` | Der Täter stört einen Zähler, sodass er falsche Werte aufzeichnet. | Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-268-4-attempt` | Der Täter setzt zur Manipulation der Aufzeichnung an, wird aber gestoppt. | Versuchte Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-268-5-gang` | Eine Bande manipuliert gewerbsmäßig Fahrtenschreiber. | Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall (§ 268 Abs. 5 i. V. m. § 267 Abs. 3): Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßige Bandenfälschung (§ 268 Abs. 5 i. V. m. § 267 Abs. 4): Freiheitsstrafe von 1 Jahr bis 10 Jahren | 0 | 0 |
+| `stgb-268-no-technical-record` | Ein handschriftlicher Vermerk ist keine selbsttätig erzeugte technische Aufzeichnung. | — | 3 | 0 |
+
+## Betrug, besonders schwerer Fall, gewerbsmäßiger Bandenbetrug und Antragserfordernis nach § 263 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/fraud.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Fraud.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 263 | 7 | 6 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Täuschung, Irrtum, Vermögensschaden, Bereicherungsabsicht, Geringwertigkeit und Regelbeispiele sind Eingaben; Vermögensverfügung und Stoffgleichheit sind nicht gesondert erfasst.
+- § 243 Abs. 2 wird entsprechend auf alle Regelbeispiele des § 263 Abs. 3 angewendet (Modellannahme); § 247 ist nicht modelliert.
+- Computerbetrug und die weiteren Betrugstatbestände (§§ 263a–265b) sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-263-fake-shop` | Ein Online-Händler verkauft gewerbsmäßig Ware, die er nie liefern will. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Betrugs: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 2 | 0 |
+| `stgb-263-4-petty` | Ein geringwertiger Betrug, keine besonderen Umstände. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-263-4-public-interest` | Geringwertiger Betrug, die Staatsanwaltschaft bejaht das öffentliche Interesse. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-263-3-petty-excluded` | Gewerbsmäßig, aber nur ein geringwertiger Schaden. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-263-5-call-centre` | Bande betreibt gewerbsmäßig ein betrügerisches Callcenter. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Betrugs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßiger Bandenbetrug: Freiheitsstrafe von 1 Jahr bis 10 Jahren; Führungsaufsicht kann angeordnet werden | 1 | 0 |
+| `stgb-263-2-attempt` | Die Täuschung fällt auf, bevor gezahlt wird. | Versuchter Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-263-no-deception` | Keine Täuschung über Tatsachen. | — | 4 | 0 |
+
+## Mord, Totschlag, minder schwerer Fall, Tötung auf Verlangen und fahrlässige Tötung nach §§ 211–213, 216, 222 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/homicide.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Homicide.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 211 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 212 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 213 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 216 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 222 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tötung, Vorsatz, Fahrlässigkeit, Mordmerkmale und das Verlangen des Getöteten sind Eingaben; die Mordmerkmale werden nur benannt, nicht ausgelegt.
+- Ein besonders schwerer Fall nach § 212 Abs. 2 geht dem minder schweren Fall nach § 213 vor; das ist eine Modellentscheidung für widersprüchliche Eingaben.
+- Beteiligung an Mordmerkmalen (§ 28), Schwangerschaftsabbruch und die geschäftsmäßige Förderung der Selbsttötung sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-211-poison` | Heimtückische Vergiftung aus Habgier. | Mord: lebenslange Freiheitsstrafe | 3 | 0 |
+| `stgb-212-brawl` | Tödlicher Messerstich im Streit. | Totschlag: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-213-provocation` | Der Täter wurde durch eine schwere Beleidigung auf der Stelle zur Tat hingerissen. | Totschlag: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 3 | 0 |
+| `stgb-212-2-especially-serious` | Besonders schwerer Fall des Totschlags. | Totschlag: lebenslange Freiheitsstrafe | 3 | 0 |
+| `stgb-216-mercy` | Tötung auf ausdrückliches und ernstliches Verlangen eines Schwerkranken. | Tötung auf Verlangen: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 3 | 0 |
+| `stgb-222-driver` | Eine Autofahrerin übersieht ein Kind; es stirbt. | Fahrlässige Tötung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-212-no-intent` | Der Vorsatz ist nicht nachweisbar und Fahrlässigkeit ist nicht festgestellt. | — | 4 | 0 |
+
+## Beleidigung, üble Nachrede, Verleumdung und Strafantrag nach §§ 185, 186, 187, 194 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/insult.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Insult.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 185 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 186 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 187 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 194 | 3 | 3 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Missachtung, Tatsachenbehauptung, Eignung zur Herabwürdigung, Wahrheit, Wissen und Form der Begehung sind Eingaben; die Abgrenzung von Werturteil und Tatsache, Formalbeleidigung und Wahrnehmung berechtigter Interessen (§ 193) ist nicht modelliert.
+- Wer nach § 186 die Wahrheit beweisen muss, ist als Eingabe 'erweislich wahr' abgebildet; Beweisfragen und Beweislast im Verfahren sind nicht Teil des Pakets.
+- Von § 194 sind Absatz 1 Satz 1 und 2 und Absatz 3 Satz 1 modelliert; Antragsfrist, Antragsberechtigte, Widerspruchsrecht, Verunglimpfung Verstorbener (Absatz 2), Behördenanträge (Absatz 3 Satz 2, 3) und die Ermächtigung nach Absatz 4 sind nicht modelliert. §§ 188 und 192a, Konkurrenzen und Straffreierklärung (§ 199) sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-185-insult` | Ida Roth beschimpft ihre Nachbarin im Treppenhaus. | Beleidigung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-185-public` | Ida Roth beschimpft die Nachbarin auf dem Marktplatz vor vielen Leuten. | Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-185-physical` | Ida Roth ohrfeigt die Nachbarin, um sie zu demütigen. | Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-185-none` | Ida Roth äußert nur eine Meinung ohne Missachtung. | — | 6 | 0 |
+| `stgb-186-rumour` | Bert Fink erzählt, der Bäcker betrüge seine Kunden; beweisen kann er es nicht. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-186-proven-true` | Bert Fink erzählt, der Bäcker sei verurteilt worden; das Urteil liegt vor. | — | 6 | 0 |
+| `stgb-186-believed-true` | Bert Fink glaubt das Gerücht, es stellt sich als falsch heraus. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-187-lie` | Bert Fink erfindet die Betrugsgeschichte, obwohl er weiß, dass sie falsch ist. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Verleumdung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
+| `stgb-187-credit` | Bert Fink behauptet wider besseres Wissen, der Betrieb sei zahlungsunfähig. | Verleumdung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-187-online` | Bert Fink verbreitet die Lüge in einem öffentlichen Netzwerk. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Verleumdung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
+| `stgb-194-persecution` | Ein Beitrag im Netz beleidigt einen Verfolgten wegen seiner Verfolgung; kein Antrag nötig. | Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Ein Antrag ist nicht erforderlich | 4 | 0 |
+| `stgb-194-official` | Ida Roth beschimpft einen Polizisten im Dienst. | Beleidigung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt · Auch der Dienstvorgesetzte kann den Antrag stellen | 3 | 0 |
+
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 
 [Quellenzuordnung](../sources/stgb-packages/intent-mistake-and-culpability.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/IntentMistakeAndCulpability.lean)
@@ -251,6 +398,46 @@ Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-19-birthday-unknown` | Das Geburtsdatum des Täters ist nicht festgestellt. | — | 2 | 1 |
 | `stgb-20-psychosis` | Die Täterin kann im akuten Wahn das Unrecht der Tat nicht einsehen. | Der Täter handelt wegen einer seelischen Störung ohne Schuld | 2 | 0 |
 | `stgb-21-diminished` | Die Steuerungsfähigkeit der Täterin ist durch Alkohol erheblich vermindert, aber nicht aufgehoben. | Die Strafe kann wegen erheblich verminderter Schuldfähigkeit nach § 49 Abs. 1 gemildert werden | 2 | 0 |
+
+## Freiheitsberaubung, Nötigung und Bedrohung nach §§ 239–241 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/liberty-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/LibertyOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 239 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 240 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 241 | 4 | 3 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Vorsatz, Gewalt oder Drohung, Verwerflichkeit, Regelwirkung, Qualifikationsmerkmale und der minder schwere Fall sind Eingaben; die Verwerflichkeitsprüfung des § 240 Abs. 2 und die Frage, ob ein minder schwerer oder besonders schwerer Fall vorliegt, werden nicht berechnet.
+- Ein Verbrechen als angedrohte Tat fällt nur unter § 241 Abs. 2, die übrigen Katalogtaten des Abs. 1 nur unter Abs. 1 (Spezialität); Abs. 4 hebt den jeweiligen Rahmen an.
+- Die für die angedrohte Tat geltenden Vorschriften über den Strafantrag (§ 241 Abs. 5) sind nicht modelliert.
+- Gerichtete Strafzumessung, Geldstrafe im Einzelnen (§ 40) und Konkurrenzen (z. B. zu §§ 249, 253, 255) sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-239-lock-up` | Der Täter sperrt seinen Mitbewohner einen Nachmittag lang im Keller ein. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-239-attempt` | Der Täter will den Mitbewohner einsperren, dieser entkommt, bevor der Schlüssel gedreht ist. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-239-no-intent` | Der Hausmeister schließt versehentlich eine Person ein, ohne dies zu bemerken. | — | 9 | 0 |
+| `stgb-239-week` | Das Opfer wird zehn Tage im Keller festgehalten. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung nach Absatz 3: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-239-week-less-severe` | Das Opfer wird acht Tage festgehalten, aber versorgt und gut behandelt, minder schwerer Fall. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung nach Absatz 3: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 7 | 0 |
+| `stgb-239-health` | Das Opfer erleidet durch die Gefangenschaft eine schwere Traumafolgestörung. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung nach Absatz 3: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-239-death` | Das Opfer erstickt im verschlossenen Raum. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung mit Todesfolge: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 7 | 0 |
+| `stgb-239-death-less-severe` | Das eingeschlossene Opfer stirbt, weil es entgegen der Absprache keine Hilfe rief, minder schwerer Fall. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung mit Todesfolge: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-240-reprehensible` | Der Täter droht, intime Fotos zu veröffentlichen, wenn das Opfer nicht zahlt. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-240-not-reprehensible` | Die Gläubigerin droht mit Strafanzeige, um eine berechtigte Forderung durchzusetzen; die Drohung ist nicht verwerflich. | — | 9 | 0 |
+| `stgb-240-attempt` | Der Täter hält das Opfer fest, dieses lässt sich aber nicht beirren. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-240-severe-official` | Ein Polizist droht mit einer Festnahme und lässt sich Geld geben. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Nötigung: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 7 | 0 |
+| `stgb-240-severe-rebutted` | Ein Amtsträger nötigt unter Missbrauch der Stellung, die Umstände entkräften die Regelwirkung. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-240-severe-pregnant` | Der Partner droht der Schwangeren mit Trennung, wenn sie das Kind nicht abtreibt. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Nötigung: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 7 | 0 |
+| `stgb-241-1-misdemeanor` | Der Täter kündigt an, den Nachbarn zusammenzuschlagen. | Bedrohung mit einer Tat unterhalb eines Verbrechens: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-241-1-no-listed-offence` | Der Täter droht, den Nachbarn bei einem Verein zu verleumden. | — | 9 | 0 |
+| `stgb-241-2-felony` | Der Täter kündigt an, den Nachbarn umzubringen. | Bedrohung mit einem Verbrechen: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-241-3-feigned` | Der Anrufer behauptet wider besseres Wissen, in der Wohnung des Opfers sei eine Bombe versteckt. | Vortäuschen eines bevorstehenden Verbrechens: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-241-4-public-misdemeanor` | Der Täter kündigt in einer Versammlung an, einen Kritiker zu schlagen. | Bedrohung mit einer Tat unterhalb eines Verbrechens: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Öffentlich begangene Bedrohung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-241-4-public-felony` | Der Täter kündigt in einem Netzwerk öffentlich einen Mord an. | Bedrohung mit einem Verbrechen: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Öffentlich begangene Bedrohung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
 
 ## Verfolgungsverjährung nach §§ 78–78c StGB
 
@@ -441,6 +628,39 @@ Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-57a-fifteen-years` | Lebenslang, fünfzehn Jahre verbüßt. | Das Gericht setzt den Rest der lebenslangen Freiheitsstrafe zur Bewährung aus | 2 | 0 |
 | `stgb-57a-gravity` | Lebenslang, besondere Schwere der Schuld festgestellt. | — | 3 | 0 |
 
+## Raub, schwerer Raub, Raub mit Todesfolge und räuberischer Diebstahl nach §§ 249–252 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/robbery.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Robbery.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 249 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 250 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 251 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 252 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit, minder schwere Fälle und das Betroffensein auf frischer Tat sind Eingaben; Gewalt, Drohung und die Wegnahme werden nicht weiter ausgelegt.
+- Das Höchstmaß der zeitigen Freiheitsstrafe ist 15 Jahre (§ 38 Abs. 2). § 251 droht lebenslange Freiheitsstrafe oder nicht unter zehn Jahren an; modelliert ist der zeitige Rahmen von 10 bis 15 Jahren, die lebenslange Strafe wird nur im Text des Befunds genannt, Range.life steht für allein angedrohte lebenslange Strafe.
+- Bei § 250 werden Absatz 2 und Absatz 3 vor Absatz 1 gewählt; die Verbindung mehrerer Qualifikationen und die Strafzumessung im Einzelnen sind nicht Teil des Pakets. Absatz 1 und Absatz 2 sind je als ein Satz ohne Einzelmodellierung der Nummern geführt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-249-violence` | Der Täter schlägt das Opfer nieder und nimmt die Handtasche. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-249-threat` | Der Täter droht mit dem Tod und lässt sich die Geldbörse geben. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-249-less-severe` | Ein Schüler nimmt einem Mitschüler unter leichter Gewalt das Handy ab, minder schwerer Fall. | Raub: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 4 | 0 |
+| `stgb-249-no-force` | Der Taschendieb zieht die Börse heimlich aus der Tasche. | — | 5 | 0 |
+| `stgb-250-1-weapon-carried` | Der Täter führt bei dem Überfall ein Messer bei sich. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-250-1-no-weapon` | Der Täter überfällt das Opfer ohne Waffe oder Werkzeug. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-250-1-gang` | Zwei Bandenmitglieder rauben gemeinsam einen Geldtransport. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-250-2-weapon-used` | Der Täter sticht mit dem Messer zu. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 3 Jahren bis 15 Jahren · Schwerer Raub nach Absatz 2: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 2 | 0 |
+| `stgb-250-3-less-severe` | Der Täter führt eine Spielzeugpistole mit Metallgriff bei sich, minder schwerer Fall. | Raub: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 3 | 0 |
+| `stgb-251-grossly-negligent` | Das Opfer stirbt nach dem Niederschlagen, der Täter nahm den Tod leichtfertig in Kauf. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Raub mit Todesfolge: lebenslange Freiheitsstrafe oder Freiheitsstrafe von 10 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-251-not-negligent` | Das Opfer stirbt Tage später an einem nicht vorhersehbaren Herzfehler. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-252-retention` | Der Ladendieb schlägt den Detektiv nieder, um die Beute zu behalten. | Räuberischer Diebstahl, gleich einem Räuber zu bestrafen: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-252-no-retention-intent` | Der gestellte Dieb schlägt aus Wut zu, die Beute lässt er fallen. | — | 5 | 0 |
+
 ## Notwehr und Notstand nach §§ 32–35 StGB
 
 [Quellenzuordnung](../sources/stgb-packages/self-defence-and-necessity.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/SelfDefenceAndNecessity.lean)
@@ -569,3 +789,32 @@ Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-4-flag` | Die Tat geschieht im Ausland an Bord eines Schiffs unter deutscher Flagge. | Das deutsche Strafrecht gilt für die Tat | 0 | 0 |
 | `stgb-3-foreign` | Handlung und Erfolg liegen vollständig im Ausland. | — | 1 | 0 |
 | `stgb-9-2-domestic-helper` | Ein Gehilfe unterstützt von Köln aus eine Auslandstat, die am Tatort straflos ist. | Das deutsche Strafrecht gilt für die Teilnahme | 0 | 0 |
+
+## Hausfriedensbruch und Sachbeschädigung mit Strafantrag nach §§ 123, 303, 303c StGB
+
+[Quellenzuordnung](../sources/stgb-packages/trespass-and-damage.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/TrespassAndDamage.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 123 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 303 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 303c | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tatbestandsmerkmale, Einverständnis, Aufforderung, Erheblichkeit und Dauer der Veränderung sowie das besondere öffentliche Interesse sind Eingaben.
+- Von § 303c sind nur die Fälle des § 303 modelliert; §§ 303a und 303b sind nicht Teil des Pakets.
+- Der Strafantrag nach § 123 Abs. 2 ist nicht modelliert: Berechtigung, Frist und Form fehlen; das öffentliche Interesse ersetzt ihn dort nicht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-123-garden` | Nina Berg steigt ohne Erlaubnis über den Zaun in einen fremden Garten. | Hausfriedensbruch: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-123-consent` | Der Eigentümer hat Nina Berg in den Garten eingeladen. | — | 6 | 0 |
+| `stgb-123-refuses-to-leave` | Tom Eck bleibt nach Ladenschluss trotz Aufforderung im Geschäft. | Hausfriedensbruch: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-123-leaves` | Tom Eck verlässt das Geschäft auf die Aufforderung hin. | — | 6 | 0 |
+| `stgb-303-window` | Karl Rau wirft eine fremde Fensterscheibe ein. | Sachbeschädigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-303-own-thing` | Karl Rau zerschlägt sein eigenes Fenster. | — | 6 | 0 |
+| `stgb-303-attempt` | Der Stein verfehlt die Scheibe. | Der Versuch ist strafbar · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-303-graffiti` | Max Lutz sprüht dauerhaft ein Graffiti auf eine fremde Hauswand. | Veränderung des Erscheinungsbildes: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-303-graffiti-temporary` | Max Lutz zeichnet mit Kreide, der nächste Regen wäscht es ab. | — | 6 | 0 |
+| `stgb-303c-public-interest` | Die Staatsanwaltschaft bejaht das besondere öffentliche Interesse an der Scheibe. | Sachbeschädigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
