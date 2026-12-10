@@ -4,6 +4,8 @@ Die Strukturprüfung deckt die 2.839 Einträge des gesamten gepinnten BGB ab. Im
 
 Der MVP zu §§ 104–113 BGB einschließlich § 105a ist im dokumentierten Umfang ausführbar. Das Ausgangsverzeichnis enthielt kein nutzbares Git-Repository, keine Projektdateien und keine Projektanweisungen. Das Lake-Projekt wurde direkt im Workspace angelegt. Der Anfangsbuild und der abschließende saubere Build liefen unter der offiziellen stabilen Toolchain Lean 4.19.0, Commit `6caaee842e94`.
 
+Zum Strafgesetzbuch sind inzwischen 31 Normpakete registriert (498 ausgeführte Fälle, 463 modellierte und 42 als Prämisse geführte Aussagen an 126 Paragraphen mit Regelbindung). Neben der Pilotserie zum Allgemeinen Teil (§§ 1–79b) wurden dreizehn weitere Pakete ergänzt: die Kataloge der §§ 5 und 6, die Personenbegriffe (§§ 10–11), die Strafzumessungsgrundlagen (§§ 46–47 im Detail), die Bewährungsdetails (§§ 56b–59c), die Maßregeln (§§ 61–67h), die Einziehung (§§ 73–74f) sowie die Delikte §§ 153–161, 185–193, 211–213, 223–228, 263–266b und 267–274 des Besonderen Teils. Einzelne Paragraphen sind in zwei Paketen gebunden; der Paketbericht weist die Zuordnung je Paragraph aus. [StGB-Doku](docs/stgb.md) · [StGB-Paketbericht](reports/stgb-pakete.md) · [StGB-Inventar](reports/stgb-inventar.md)
+
 ## Vollständiger Durchlauf der aktuellen BGB-Fassung
 
 Der bisherige Arbeitsstand wurde samt Quellen in das neu eingebundene, leere Repository `lean4germanlaw` übernommen. Die BGB-Inventur läuft dort unter `bash scripts/check_bgb.sh`. Der Direktabruf am 9. Dezember 2026 um 07:06 UTC bestätigte die gepinnte GiI-Fassung bytegenau. [Inventurbericht](reports/bgb-inventar.md) · [Vollständiges JSON-Inventar](reports/bgb-inventar.json)

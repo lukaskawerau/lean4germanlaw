@@ -16,11 +16,27 @@ import GermanLegalLean.Statutes.StGB.SelfDefenceAndNecessity
 import GermanLegalLean.Statutes.StGB.SentencingThresholds
 import GermanLegalLean.Statutes.StGB.Theft
 import GermanLegalLean.Statutes.StGB.TimeAndPlace
+import GermanLegalLean.Statutes.StGB.TerritorialScope
+import GermanLegalLean.Statutes.StGB.PersonalConcepts
+import GermanLegalLean.Statutes.StGB.Sentencing
+import GermanLegalLean.Statutes.StGB.Suspension
+import GermanLegalLean.Statutes.StGB.Measures
+import GermanLegalLean.Statutes.StGB.Forfeiture
+import GermanLegalLean.Statutes.StGB.FalseTestimony
+import GermanLegalLean.Statutes.StGB.Insult
+import GermanLegalLean.Statutes.StGB.Homicide
+import GermanLegalLean.Statutes.StGB.BodilyHarm
+import GermanLegalLean.Statutes.StGB.Fraud
+import GermanLegalLean.Statutes.StGB.Embezzlement
+import GermanLegalLean.Statutes.StGB.DocumentOffences
 
 namespace GermanLegalLean.StGB
 
 def pinnedNormSet : String := "stgb-gii-xml-20260928220002"
 
-def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, SelfDefenceAndNecessity.package]
+def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, SelfDefenceAndNecessity.package,
+  TerritorialScope.package, PersonalConcepts.package, Sentencing.package, Suspension.package,
+  Measures.package, Forfeiture.package, FalseTestimony.package, Insult.package, Homicide.package,
+  BodilyHarm.package, Fraud.package, Embezzlement.package, DocumentOffences.package]
 
 end GermanLegalLean.StGB
