@@ -36,7 +36,18 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 52–55** Tateinheit (schwerstes Gesetz, Sperrwirkung des Mindestmaßes) und Gesamtstrafenrahmen (lebenslang, über der höchsten Einzelstrafe, unter der Summe, Obergrenzen, Tagessatz gleich Tag, nachträgliche Gesamtstrafe)
 - **§§ 56, 56a, 57, 57a** Strafaussetzung bis ein und zwei Jahre, Bewährungszeit, Reststrafe nach zwei Dritteln, zur Halbstrafe und nach fünfzehn Jahren bei lebenslanger Strafe
 - **§§ 67d, 68c** Höchstfrist der Entziehungsanstalt mit Verlängerung, Erledigung nach zehn Jahren Sicherungsverwahrung und sechs oder zehn Jahren psychiatrischer Unterbringung, Dauer der Führungsaufsicht
+- **§§ 123, 303, 303c** Hausfriedensbruch (absolutes Antragsdelikt) und Sachbeschädigung mit Veränderung des Erscheinungsbildes und Strafantrag
+- **§§ 142, 315c, 316** Unerlaubtes Entfernen vom Unfallort mit tätiger Reue, Gefährdung des Straßenverkehrs, Trunkenheit im Verkehr (subsidiär)
+- **§§ 185–187, 194** Beleidigung, üble Nachrede (Wahrheitsbeweis), Verleumdung (Wissen um die Unwahrheit), Strafantrag und Ausnahme bei Verfolgten
+- **§§ 211–213, 216, 222** Tötungsdelikte: Mord, Totschlag mit besonders schwerem und minder schwerem Fall, Tötung auf Verlangen, fahrlässige Tötung; allgemeiner Satz, dass genau ein vorsätzliches Tötungsdelikt greift
+- **§§ 223, 224, 226, 229, 230** Körperverletzung: Grundtatbestand, gefährliche und schwere Körperverletzung mit allen Strafrahmen, fahrlässige Körperverletzung, Strafantrag
+- **§§ 239–241** Freiheitsberaubung mit Qualifikationen, Nötigung mit Verwerflichkeitsklausel und Regelbeispielen, Bedrohung und Vortäuschen eines Verbrechens
 - **§§ 242–244, 248a** Diebstahl als erstes Paket des Besonderen Teils: Grundtatbestand, Regelbeispiele mit Geringwertigkeitsklausel, Qualifikationen mit Strafrahmen, Antragserfordernis
+- **§§ 246, 247, 248b** Unterschlagung (subsidiär) und veruntreuende Unterschlagung, Haus- und Familiendiebstahl als absolutes Antragsdelikt, unbefugter Gebrauch eines Fahrzeugs
+- **§§ 249–252** Raub, schwerer Raub nach Abs. 1 und 2 mit minder schweren Fällen, Raub mit Todesfolge, räuberischer Diebstahl
+- **§§ 253, 255, 259** Erpressung mit Verwerflichkeitsklausel und Regelbeispielen, räuberische Erpressung, Hehlerei mit Antragserfordernis
+- **§ 263** Betrug: Grundtatbestand und Versuch, besonders schwerer Fall mit Geringwertigkeitsklausel, gewerbsmäßiger Bandenbetrug, Antragserfordernis
+- **§§ 267, 268** Urkundenfälschung und Fälschung technischer Aufzeichnungen mit Versuch, Regelbeispielen und gewerbsmäßiger Bandenbegehung
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
 - **§§ 78–78c** Verfolgungsverjährung: Frist aus dem Höchstmaß, Beginn mit Beendigung oder späterem Erfolg, Unterbrechung je Beschuldigtem, absolute Grenze und Urteil vor Fristablauf, mit taggenau berechnetem Fristende

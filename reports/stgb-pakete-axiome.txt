@@ -8,6 +8,21 @@ gllRule GermanLegalLean.StGB.AttemptAndWithdrawal.Offence.misdemeanour : Unit
 gllRule GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.alone : Unit
 gllRule GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.exempt : Unit
 gllRule GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.participant : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.Injury.complaintRequired : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.Injury.dangerous : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.Injury.findings : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.Injury.intentional : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.Injury.negligentHarm : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.Injury.serious : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.Injury.seriousRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.basicRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.consequenceRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.dangerousLessRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.dangerousRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.intendedLessRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.intendedRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.negligentRange : Unit
+gllRule GermanLegalLean.StGB.BodilyHarm.seriousLessRange : Unit
 gllRule GermanLegalLean.StGB.Concurrence.Conviction.findings : Unit
 gllRule GermanLegalLean.StGB.Concurrence.Conviction.subsequent : Unit
 gllRule GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty : Unit
@@ -35,6 +50,16 @@ gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.findings : Unit
 gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths : Unit
 gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.unsuitableGuard : Unit
 gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.withdraws : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.complaintRequired : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.elements : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.entrustedCase : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.findings : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.range : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.vehicle : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.basicPenalty : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.entrustedPenalty : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.usePenalty : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Judgment.extended : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Judgment.extensionValid : Unit
@@ -44,36 +69,17 @@ gllRule GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Penalty.source : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Penalty.years : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.jointLastDay : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.creditApplies : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.credited : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.findings : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.imposed : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.open : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.relief : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.substitute : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.total : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.valid : Unit
-gllRule GermanLegalLean.StGB.Fine.substituteDays : Unit
-gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.againstGerman : Unit
-gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.findings : Unit
-gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.foreignOffender : Unit
-gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.germanOffender : Unit
-gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.locusCondition : Unit
-gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.otherActs : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.AggravatedConsequence.aggravatedPenalty : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.child : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.ground : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.incapacity : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.mitigationForDiminished : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.withoutGuiltByDisorder : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.cappedToMilderLaw : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.intentional : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.negligenceLiability : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.mistaken : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.mitigationAvailable : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.withoutGuilt : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.lastDayUnderFourteen : Unit
-gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.underFourteen : Unit
+gllRule GermanLegalLean.StGB.Extortion.Extortion.elements : Unit
+gllRule GermanLegalLean.StGB.Extortion.Extortion.findings : Unit
+gllRule GermanLegalLean.StGB.Extortion.Extortion.likeRobber : Unit
+gllRule GermanLegalLean.StGB.Extortion.Extortion.range : Unit
+gllRule GermanLegalLean.StGB.Extortion.Extortion.robberRange : Unit
+gllRule GermanLegalLean.StGB.Extortion.Extortion.severeCase : Unit
+gllRule GermanLegalLean.StGB.Extortion.Receiving.complaintRequired : Unit
+gllRule GermanLegalLean.StGB.Extortion.Receiving.elements : Unit
+gllRule GermanLegalLean.StGB.Extortion.Receiving.findings : Unit
+gllRule GermanLegalLean.StGB.Extortion.basicRange : Unit
+gllRule GermanLegalLean.StGB.Extortion.severeRange : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_finished_attempt_needs_prevention_or_earnest_effort : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_participant_cannot_withdraw_by_merely_abandoning : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.abandoning_an_unfinished_attempt_exempts : Unit
@@ -86,6 +92,11 @@ gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.minimum_of_one_year_
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.open_voluntariness_leaves_withdrawal_open : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.preparation_or_completion_is_no_attempt : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.special_case_ranges_do_not_change_the_classification : Unit
+gllProof GermanLegalLean.StGB.BodilyHarm.Examples.dangerous_harm_needs_no_complaint : Unit
+gllProof GermanLegalLean.StGB.BodilyHarm.Examples.intent_excludes_negligent_harm : Unit
+gllProof GermanLegalLean.StGB.BodilyHarm.Examples.serious_consequence_ranges : Unit
+gllProof GermanLegalLean.StGB.BodilyHarm.Examples.simple_and_negligent_harm_need_a_complaint : Unit
+gllProof GermanLegalLean.StGB.BodilyHarm.Examples.unforeseeable_consequence_is_not_serious_harm : Unit
 gllProof GermanLegalLean.StGB.Concurrence.Examples.fine_option_disappears_if_another_law_excludes_it : Unit
 gllProof GermanLegalLean.StGB.Concurrence.Examples.fine_rates_count_as_days_in_a_mixed_sum : Unit
 gllProof GermanLegalLean.StGB.Concurrence.Examples.life_absorbs_every_other_penalty : Unit
@@ -109,6 +120,11 @@ gllProof GermanLegalLean.StGB.DrivingBan.Examples.bar_must_respect_the_minimum_a
 gllProof GermanLegalLean.StGB.DrivingBan.Examples.drunk_driving_regularly_leads_to_withdrawal : Unit
 gllProof GermanLegalLean.StGB.DrivingBan.Examples.licence_already_in_custody_counts_from_finality : Unit
 gllProof GermanLegalLean.StGB.DrivingBan.Examples.minimum_bar_six_or_twelve_months_shortened_but_not_below_three : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.embezzlement_is_subsidiary_and_attempt_is_punishable : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.entrusted_things_carry_the_higher_range : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.keeping_a_found_wallet_needs_appropriation : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.theft_and_embezzlement_against_relatives_need_a_complaint : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.fine_of_twenty_rates_is_barred_after_three_years : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.joint_fine_runs_as_long_as_the_prison_sentence : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.life_imprisonment_is_never_barred : Unit
@@ -116,35 +132,12 @@ gllProof
   GermanLegalLean.StGB.EnforcementLimitation.Examples.periods_follow_the_brackets_of_section_79_paragraph_3 : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.suspension_and_extension_postpone_the_end : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.two_years_prison_runs_ten_years : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment : Unit
-gllProof GermanLegalLean.StGB.ForeignActs.Examples.act_against_a_german_abroad_needs_punishability_at_the_place : Unit
-gllProof GermanLegalLean.StGB.ForeignActs.Examples.domestic_acts_are_not_governed_by_section_7 : Unit
-gllProof GermanLegalLean.StGB.ForeignActs.Examples.foreigner_needs_presence_and_failed_extradition : Unit
-gllProof GermanLegalLean.StGB.ForeignActs.Examples.german_offender_or_later_naturalised : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.aggravated_penalty_requires_negligence_as_to_the_consequence : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.diminished_capacity_allows_mitigation_without_excluding_guilt : Unit
-gllProof GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.fourteenth_birthday_ends_childhood_incapacity : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.full_incapacity_excludes_guilt_and_displaces_mitigation : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.imagined_milder_offence_caps_intentional_liability : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.leap_day_birthday_reaches_fourteen_on_the_first_of_march : Unit
-gllProof GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.missing_birthday_leaves_age_open : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.negligence_is_punishable_only_where_expressly_provided : Unit
-gllProof GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.open_avoidability_leaves_both_results_open : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unavoidable_mistake_of_law_excludes_guilt_avoidable_allows_mitigation : Unit
-gllProof
-  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unknown_circumstance_excludes_intent_but_not_negligence : Unit
+gllProof GermanLegalLean.StGB.Extortion.Examples.attempt_needs_no_compulsion_or_loss : Unit
+gllProof GermanLegalLean.StGB.Extortion.Examples.receiving_complaint_for_relatives_and_petty_things : Unit
+gllProof GermanLegalLean.StGB.Extortion.Examples.receiving_needs_property_offence_and_enrichment : Unit
+gllProof GermanLegalLean.StGB.Extortion.Examples.reprehensibility_decides_unlawfulness : Unit
+gllProof GermanLegalLean.StGB.Extortion.Examples.robber_like_punishment_needs_violence_or_threat_to_life : Unit
+gllProof GermanLegalLean.StGB.Extortion.Examples.severe_case_needs_commercial_or_gang_and_no_rebuttal : Unit
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.attempted' does not depend on any axioms
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.discretionaryDischarge' does not depend on any axioms
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.punishable' does not depend on any axioms
@@ -165,6 +158,26 @@ gllProof
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.alone' does not depend on any axioms
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.exempt' does not depend on any axioms
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.participant' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Examples.dangerous_harm_needs_no_complaint' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Examples.intent_excludes_negligent_harm' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Examples.serious_consequence_ranges' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Examples.simple_and_negligent_harm_need_a_complaint' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Examples.unforeseeable_consequence_is_not_serious_harm' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Injury.complaintRequired' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Injury.dangerous' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Injury.findings' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Injury.intentional' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Injury.negligentHarm' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Injury.serious' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.Injury.seriousRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.basicRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.consequenceRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.dangerousLessRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.dangerousRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.intendedLessRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.intendedRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.negligentRange' does not depend on any axioms
+'GermanLegalLean.StGB.BodilyHarm.seriousLessRange' does not depend on any axioms
 'GermanLegalLean.StGB.Concurrence.Conviction.findings' does not depend on any axioms
 'GermanLegalLean.StGB.Concurrence.Conviction.subsequent' does not depend on any axioms
 'GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty' does not depend on any axioms
@@ -224,6 +237,21 @@ gllProof
 'GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.DrivingBan.Withdrawal.unsuitableGuard' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.DrivingBan.Withdrawal.withdraws' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Embezzlement.Examples.embezzlement_is_subsidiary_and_attempt_is_punishable' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.entrusted_things_carry_the_higher_range' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.keeping_a_found_wallet_needs_appropriation' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.theft_and_embezzlement_against_relatives_need_a_complaint' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.complaintRequired' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.elements' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.entrustedCase' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.range' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.vehicle' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.basicPenalty' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.entrustedPenalty' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.usePenalty' does not depend on any axioms
 'GermanLegalLean.StGB.EnforcementLimitation.Examples.fine_of_twenty_rates_is_barred_after_three_years' depends on axioms: [propext,
  Quot.sound]
 'GermanLegalLean.StGB.EnforcementLimitation.Examples.joint_fine_runs_as_long_as_the_prison_sentence' depends on axioms: [propext,
@@ -244,6 +272,181 @@ gllProof
 'GermanLegalLean.StGB.EnforcementLimitation.Penalty.source' does not depend on any axioms
 'GermanLegalLean.StGB.EnforcementLimitation.Penalty.years' does not depend on any axioms
 'GermanLegalLean.StGB.EnforcementLimitation.jointLastDay' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Extortion.Examples.attempt_needs_no_compulsion_or_loss' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Examples.receiving_complaint_for_relatives_and_petty_things' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Examples.receiving_needs_property_offence_and_enrichment' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Examples.reprehensibility_decides_unlawfulness' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Examples.robber_like_punishment_needs_violence_or_threat_to_life' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Examples.severe_case_needs_commercial_or_gang_and_no_rebuttal' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Extortion.elements' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Extortion.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Extortion.likeRobber' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Extortion.range' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Extortion.robberRange' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Extortion.severeCase' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Receiving.complaintRequired' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Receiving.elements' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.Receiving.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.basicRange' does not depend on any axioms
+'GermanLegalLean.StGB.Extortion.severeRange' does not depend on any axioms
+gllRule GermanLegalLean.StGB.Fine.Fine.creditApplies : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.credited : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.findings : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.imposed : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.open : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.relief : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.substitute : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.total : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.valid : Unit
+gllRule GermanLegalLean.StGB.Fine.substituteDays : Unit
+gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.againstGerman : Unit
+gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.findings : Unit
+gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.foreignOffender : Unit
+gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.germanOffender : Unit
+gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.locusCondition : Unit
+gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.otherActs : Unit
+gllRule GermanLegalLean.StGB.Forgery.Offence.documentElements : Unit
+gllRule GermanLegalLean.StGB.Forgery.Offence.documentFindings : Unit
+gllRule GermanLegalLean.StGB.Forgery.Offence.gang : Unit
+gllRule GermanLegalLean.StGB.Forgery.Offence.regular : Unit
+gllRule GermanLegalLean.StGB.Forgery.Offence.technicalElements : Unit
+gllRule GermanLegalLean.StGB.Forgery.Offence.technicalFindings : Unit
+gllRule GermanLegalLean.StGB.Forgery.basicRange : Unit
+gllRule GermanLegalLean.StGB.Forgery.gangLessRange : Unit
+gllRule GermanLegalLean.StGB.Forgery.gangRange : Unit
+gllRule GermanLegalLean.StGB.Forgery.seriousRange : Unit
+gllRule GermanLegalLean.StGB.Fraud.Fraud.complaintRequired : Unit
+gllRule GermanLegalLean.StGB.Fraud.Fraud.elements : Unit
+gllRule GermanLegalLean.StGB.Fraud.Fraud.findings : Unit
+gllRule GermanLegalLean.StGB.Fraud.Fraud.gangFraud : Unit
+gllRule GermanLegalLean.StGB.Fraud.Fraud.seriousCase : Unit
+gllRule GermanLegalLean.StGB.Fraud.basicRange : Unit
+gllRule GermanLegalLean.StGB.Fraud.gangLessRange : Unit
+gllRule GermanLegalLean.StGB.Fraud.gangRange : Unit
+gllRule GermanLegalLean.StGB.Fraud.seriousRange : Unit
+gllRule GermanLegalLean.StGB.Homicide.Feature : Unit
+gllRule GermanLegalLean.StGB.Homicide.Killing.findings : Unit
+gllRule GermanLegalLean.StGB.Homicide.Killing.intentional : Unit
+gllRule GermanLegalLean.StGB.Homicide.Killing.manslaughter : Unit
+gllRule GermanLegalLean.StGB.Homicide.Killing.manslaughterRange : Unit
+gllRule GermanLegalLean.StGB.Homicide.Killing.murder : Unit
+gllRule GermanLegalLean.StGB.Homicide.Killing.negligentHomicide : Unit
+gllRule GermanLegalLean.StGB.Homicide.Killing.onRequest : Unit
+gllRule GermanLegalLean.StGB.Homicide.lessSevereRange : Unit
+gllRule GermanLegalLean.StGB.Homicide.lifeRange : Unit
+gllRule GermanLegalLean.StGB.Homicide.negligentRange : Unit
+gllRule GermanLegalLean.StGB.Homicide.regularRange : Unit
+gllRule GermanLegalLean.StGB.Homicide.requestRange : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.complaintRequired : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.defamation : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.defamationRange : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.findings : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.insult : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.insultRange : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.persecutionException : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.slander : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.slanderRange : Unit
+gllRule GermanLegalLean.StGB.Insult.Utterance.superiorComplaint : Unit
+gllRule GermanLegalLean.StGB.Insult.insultBasic : Unit
+gllRule GermanLegalLean.StGB.Insult.insultQualified : Unit
+gllRule GermanLegalLean.StGB.Insult.slanderBasic : Unit
+gllRule GermanLegalLean.StGB.Insult.slanderQualified : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.AggravatedConsequence.aggravatedPenalty : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.child : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.ground : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.incapacity : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.mitigationForDiminished : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.withoutGuiltByDisorder : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.cappedToMilderLaw : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.intentional : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.negligenceLiability : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.mistaken : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.mitigationAvailable : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.withoutGuilt : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.lastDayUnderFourteen : Unit
+gllRule GermanLegalLean.StGB.IntentMistakeAndCulpability.underFourteen : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.coercion : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.coercionRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.deathCase : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.deathRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.deprivation : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.findings : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.publicRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.publicThreat : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.qualified3 : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.qualifiedRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.severeCoercion : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.threat1 : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.threat2 : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.threat3 : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.Liberty.threatRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.basicDeprivationRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.coercionRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.deathDeprivationLessRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.deathDeprivationRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.felonyThreatRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.publicFelonyThreatRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.publicThreatRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationLessRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.severeCoercionRange : Unit
+gllRule GermanLegalLean.StGB.LibertyOffences.threatRange : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment : Unit
+gllProof GermanLegalLean.StGB.ForeignActs.Examples.act_against_a_german_abroad_needs_punishability_at_the_place : Unit
+gllProof GermanLegalLean.StGB.ForeignActs.Examples.domestic_acts_are_not_governed_by_section_7 : Unit
+gllProof GermanLegalLean.StGB.ForeignActs.Examples.foreigner_needs_presence_and_failed_extradition : Unit
+gllProof GermanLegalLean.StGB.ForeignActs.Examples.german_offender_or_later_naturalised : Unit
+gllProof GermanLegalLean.StGB.Forgery.Examples.attempt_needs_incomplete_act_and_start : Unit
+gllProof GermanLegalLean.StGB.Forgery.Examples.commercial_gang_forgery_is_a_felony_range : Unit
+gllProof GermanLegalLean.StGB.Forgery.Examples.fake_document_is_forgery : Unit
+gllProof GermanLegalLean.StGB.Forgery.Examples.interference_equals_making_a_fake_record : Unit
+gllProof GermanLegalLean.StGB.Forgery.Examples.no_intent_to_deceive_or_no_document_is_no_forgery : Unit
+gllProof GermanLegalLean.StGB.Forgery.Examples.serious_case_needs_regular_example_unless_rebutted : Unit
+gllProof GermanLegalLean.StGB.Fraud.Examples.commercial_fraud_is_especially_serious_unless_petty : Unit
+gllProof GermanLegalLean.StGB.Fraud.Examples.commercial_gang_fraud_is_a_felony_range : Unit
+gllProof GermanLegalLean.StGB.Fraud.Examples.no_damage_means_only_attempt : Unit
+gllProof GermanLegalLean.StGB.Fraud.Examples.petty_fraud_needs_a_complaint : Unit
+gllProof GermanLegalLean.StGB.Homicide.Examples.intentional_offences_are_exclusive : Unit
+gllProof GermanLegalLean.StGB.Homicide.Examples.manslaughter_ranges : Unit
+gllProof GermanLegalLean.StGB.Homicide.Examples.murder_requires_a_feature_and_excludes_manslaughter : Unit
+gllProof GermanLegalLean.StGB.Homicide.Examples.negligent_homicide_excludes_intent : Unit
+gllProof GermanLegalLean.StGB.Homicide.Examples.request_privileges_even_with_a_murder_feature : Unit
+gllProof GermanLegalLean.StGB.Insult.Examples.believed_untruth_is_defamation_not_slander : Unit
+gllProof GermanLegalLean.StGB.Insult.Examples.complaint_unless_persecution_exception : Unit
+gllProof GermanLegalLean.StGB.Insult.Examples.proven_truth_excludes_defamation : Unit
+gllProof GermanLegalLean.StGB.Insult.Examples.public_forms_raise_the_range : Unit
+gllProof GermanLegalLean.StGB.Insult.Examples.slander_needs_falsity_and_knowledge : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.aggravated_penalty_requires_negligence_as_to_the_consequence : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.diminished_capacity_allows_mitigation_without_excluding_guilt : Unit
+gllProof GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.fourteenth_birthday_ends_childhood_incapacity : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.full_incapacity_excludes_guilt_and_displaces_mitigation : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.imagined_milder_offence_caps_intentional_liability : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.leap_day_birthday_reaches_fourteen_on_the_first_of_march : Unit
+gllProof GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.missing_birthday_leaves_age_open : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.negligence_is_punishable_only_where_expressly_provided : Unit
+gllProof GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.open_avoidability_leaves_both_results_open : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unavoidable_mistake_of_law_excludes_guilt_avoidable_allows_mitigation : Unit
+gllProof
+  GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unknown_circumstance_excludes_intent_but_not_negligence : Unit
+gllProof GermanLegalLean.StGB.LibertyOffences.Examples.attempt_needs_no_deprivation_but_intent : Unit
+gllProof GermanLegalLean.StGB.LibertyOffences.Examples.coercion_must_be_reprehensible : Unit
+gllProof GermanLegalLean.StGB.LibertyOffences.Examples.public_commission_raises_the_range : Unit
+gllProof GermanLegalLean.StGB.LibertyOffences.Examples.qualification_needs_week_or_serious_harm_and_completion : Unit
+gllProof GermanLegalLean.StGB.LibertyOffences.Examples.qualified_and_death_ranges : Unit
+gllProof GermanLegalLean.StGB.LibertyOffences.Examples.severe_coercion_is_a_rebuttable_rule : Unit
+gllProof GermanLegalLean.StGB.LibertyOffences.Examples.threat_of_felony_is_paragraph_2_other_offences_paragraph_1 : Unit
 'GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld' does not depend on any axioms
 'GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute' does not depend on any axioms
 'GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates' depends on axioms: [propext, Quot.sound]
@@ -270,6 +473,72 @@ gllProof
 'GermanLegalLean.StGB.ForeignActs.ForeignAct.germanOffender' does not depend on any axioms
 'GermanLegalLean.StGB.ForeignActs.ForeignAct.locusCondition' does not depend on any axioms
 'GermanLegalLean.StGB.ForeignActs.ForeignAct.otherActs' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Examples.attempt_needs_incomplete_act_and_start' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Examples.commercial_gang_forgery_is_a_felony_range' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Examples.fake_document_is_forgery' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Examples.interference_equals_making_a_fake_record' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Examples.no_intent_to_deceive_or_no_document_is_no_forgery' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Examples.serious_case_needs_regular_example_unless_rebutted' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Offence.documentElements' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Offence.documentFindings' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Offence.gang' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Offence.regular' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Offence.technicalElements' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.Offence.technicalFindings' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.basicRange' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.gangLessRange' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.gangRange' does not depend on any axioms
+'GermanLegalLean.StGB.Forgery.seriousRange' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Examples.commercial_fraud_is_especially_serious_unless_petty' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Examples.commercial_gang_fraud_is_a_felony_range' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Examples.no_damage_means_only_attempt' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Examples.petty_fraud_needs_a_complaint' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Fraud.complaintRequired' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Fraud.elements' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Fraud.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Fraud.gangFraud' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.Fraud.seriousCase' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.basicRange' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.gangLessRange' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.gangRange' does not depend on any axioms
+'GermanLegalLean.StGB.Fraud.seriousRange' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Examples.intentional_offences_are_exclusive' depends on axioms: [Quot.sound]
+'GermanLegalLean.StGB.Homicide.Examples.manslaughter_ranges' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Examples.murder_requires_a_feature_and_excludes_manslaughter' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Examples.negligent_homicide_excludes_intent' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Examples.request_privileges_even_with_a_murder_feature' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Feature' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Killing.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Killing.intentional' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Killing.manslaughter' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Killing.manslaughterRange' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Killing.murder' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Killing.negligentHomicide' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.Killing.onRequest' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.lessSevereRange' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.lifeRange' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.negligentRange' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.regularRange' does not depend on any axioms
+'GermanLegalLean.StGB.Homicide.requestRange' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Examples.believed_untruth_is_defamation_not_slander' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Examples.complaint_unless_persecution_exception' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Examples.proven_truth_excludes_defamation' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Examples.public_forms_raise_the_range' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Examples.slander_needs_falsity_and_knowledge' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.complaintRequired' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.defamation' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.defamationRange' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.insult' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.insultRange' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.persecutionException' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.slander' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.slanderRange' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.Utterance.superiorComplaint' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.insultBasic' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.insultQualified' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.slanderBasic' does not depend on any axioms
+'GermanLegalLean.StGB.Insult.slanderQualified' does not depend on any axioms
 'GermanLegalLean.StGB.IntentMistakeAndCulpability.AggravatedConsequence.aggravatedPenalty' does not depend on any axioms
 'GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.child' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.ground' depends on axioms: [propext, Quot.sound]
@@ -302,6 +571,39 @@ gllProof
 'GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.withoutGuilt' does not depend on any axioms
 'GermanLegalLean.StGB.IntentMistakeAndCulpability.lastDayUnderFourteen' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.IntentMistakeAndCulpability.underFourteen' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.LibertyOffences.Examples.attempt_needs_no_deprivation_but_intent' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Examples.coercion_must_be_reprehensible' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Examples.public_commission_raises_the_range' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Examples.qualification_needs_week_or_serious_harm_and_completion' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Examples.qualified_and_death_ranges' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Examples.severe_coercion_is_a_rebuttable_rule' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Examples.threat_of_felony_is_paragraph_2_other_offences_paragraph_1' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.coercion' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.coercionRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.deathCase' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.deathRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.deprivation' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.findings' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.publicRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.publicThreat' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.qualified3' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.qualifiedRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.severeCoercion' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.threat1' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.threat2' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.threat3' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.Liberty.threatRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.basicDeprivationRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.coercionRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.deathDeprivationLessRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.deathDeprivationRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.felonyThreatRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.publicFelonyThreatRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.publicThreatRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationLessRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.severeCoercionRange' does not depend on any axioms
+'GermanLegalLean.StGB.LibertyOffences.threatRange' does not depend on any axioms
 gllRule GermanLegalLean.StGB.Limitation.Case.absoluteLimit : Unit
 gllRule GermanLegalLean.StGB.Limitation.Case.expiry : Unit
 gllRule GermanLegalLean.StGB.Limitation.Case.judgmentInTime : Unit
@@ -360,6 +662,24 @@ gllRule GermanLegalLean.StGB.Probation.Suspension.findings : Unit
 gllRule GermanLegalLean.StGB.Probation.Suspension.mandatory : Unit
 gllRule GermanLegalLean.StGB.Probation.Suspension.notBlocked : Unit
 gllRule GermanLegalLean.StGB.Probation.Suspension.periodValid : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.aggravatedCase : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.aggravation : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.baseRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.deathCase : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.elements : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.findings : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.firstParagraphRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.qualifiedRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.retentionCase : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.secondParagraphRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.severeAggravation : Unit
+gllRule GermanLegalLean.StGB.Robbery.Robbery.severeCase : Unit
+gllRule GermanLegalLean.StGB.Robbery.aggravatedLessSevereRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.aggravatedRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.basicRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.deathRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.lessSevereRange : Unit
+gllRule GermanLegalLean.StGB.Robbery.severeRange : Unit
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.Excess.exceeds : Unit
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.Excess.notPunished : Unit
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.ExcusingNecessity.acceptance : Unit
@@ -375,17 +695,6 @@ gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.defending : Uni
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.justified : Unit
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.selfDefence : Unit
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.situation : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning : Unit
 gllProof GermanLegalLean.StGB.Limitation.Examples.first_instance_judgment_before_expiry_prevents_expiry : Unit
 gllProof GermanLegalLean.StGB.Limitation.Examples.five_years_run_to_the_day_before_the_anniversary : Unit
 gllProof GermanLegalLean.StGB.Limitation.Examples.interruption_against_another_person_has_no_effect : Unit
@@ -440,6 +749,12 @@ gllProof GermanLegalLean.StGB.Probation.Examples.two_thirds_bar_is_never_below_h
 gllProof GermanLegalLean.StGB.Probation.Examples.two_thirds_exactly_suffices_one_month_less_does_not : Unit
 gllProof GermanLegalLean.StGB.Probation.Examples.up_to_one_year_with_good_prognosis_must_be_suspended : Unit
 gllProof GermanLegalLean.StGB.Probation.Examples.up_to_two_years_needs_special_circumstances : Unit
+gllProof GermanLegalLean.StGB.Robbery.Examples.carrying_a_weapon_is_paragraph_1_using_it_is_paragraph_2 : Unit
+gllProof GermanLegalLean.StGB.Robbery.Examples.death_needs_gross_negligence : Unit
+gllProof GermanLegalLean.StGB.Robbery.Examples.force_or_threat_is_required : Unit
+gllProof GermanLegalLean.StGB.Robbery.Examples.less_severe_ranges : Unit
+gllProof GermanLegalLean.StGB.Robbery.Examples.retaining_theft_needs_intent_to_keep : Unit
+gllProof GermanLegalLean.StGB.Robbery.Examples.violence_after_the_theft_is_not_robbery : Unit
 gllProof GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.each_element_of_self_defence_is_required : Unit
 gllProof
   GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.excess_from_fear_is_not_punished_but_remains_unlawful : Unit
@@ -461,12 +776,6 @@ gllProof
   GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.special_legal_relationship_excludes_excuse_and_mitigation : Unit
 gllProof
   GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.unavoidable_mistake_is_not_punished_avoidable_mistake_is_mitigated : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year : Unit
-gllProof
-  GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure : Unit
 'GermanLegalLean.StGB.Limitation.Case.absoluteLimit' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.Limitation.Case.expiry' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.Limitation.Case.judgmentInTime' depends on axioms: [propext, Quot.sound]
@@ -580,6 +889,30 @@ gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_u
 'GermanLegalLean.StGB.Probation.Suspension.mandatory' does not depend on any axioms
 'GermanLegalLean.StGB.Probation.Suspension.notBlocked' does not depend on any axioms
 'GermanLegalLean.StGB.Probation.Suspension.periodValid' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Examples.carrying_a_weapon_is_paragraph_1_using_it_is_paragraph_2' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Examples.death_needs_gross_negligence' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Examples.force_or_threat_is_required' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Examples.less_severe_ranges' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Examples.retaining_theft_needs_intent_to_keep' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Examples.violence_after_the_theft_is_not_robbery' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.aggravatedCase' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.aggravation' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.baseRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.deathCase' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.elements' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.firstParagraphRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.qualifiedRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.retentionCase' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.secondParagraphRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.severeAggravation' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.Robbery.severeCase' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.aggravatedLessSevereRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.aggravatedRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.basicRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.deathRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.lessSevereRange' does not depend on any axioms
+'GermanLegalLean.StGB.Robbery.severeRange' does not depend on any axioms
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.each_element_of_self_defence_is_required' does not depend on any axioms
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.excess_from_fear_is_not_punished_but_remains_unlawful' does not depend on any axioms
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.excess_requires_affect_and_an_actual_excess' does not depend on any axioms
@@ -608,22 +941,17 @@ gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_u
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.justified' does not depend on any axioms
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.selfDefence' does not depend on any axioms
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.situation' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning' does not depend on any axioms
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning : Unit
 gllRule GermanLegalLean.StGB.Theft.Theft.complaintRequired : Unit
 gllRule GermanLegalLean.StGB.Theft.Theft.elements : Unit
 gllRule GermanLegalLean.StGB.Theft.Theft.exampleApplies : Unit
@@ -649,6 +977,48 @@ gllRule GermanLegalLean.StGB.TimeAndPlace.Prosecution.punishableBeforeAct : Unit
 gllRule GermanLegalLean.StGB.TimeAndPlace.candidates : Unit
 gllRule GermanLegalLean.StGB.TimeAndPlace.lawAt : Unit
 gllRule GermanLegalLean.StGB.TimeAndPlace.mildest : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Accident.enabling : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Accident.findings : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Accident.laterDuty : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Accident.leaving : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Accident.relief : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Accident.scene : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Accident.waitedOut : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.danger : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.deliberate : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.displaced : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.drunkBase : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.drunkIntentional : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.drunkNegligent : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.endangerment : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.findings : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.intentionalNr1 : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.intentionalNr2 : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.negligentBoth : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.negligentDanger : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.notDisplaced : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.recklessConduct : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.road : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.Drive.unfitConduct : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.accidentRange : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.dangerRange : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.drunkRange : Unit
+gllRule GermanLegalLean.StGB.TrafficOffences.negligentDangerRange : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.appearance : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.attempt : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.damage : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.damageComplaint : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.findings : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.trespass : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.trespassComplaint : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.damagePenalty : Unit
+gllRule GermanLegalLean.StGB.TrespassAndDamage.trespassPenalty : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year : Unit
+gllProof
+  GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure : Unit
 gllProof GermanLegalLean.StGB.Theft.Examples.breaking_in_is_a_regular_example_but_not_for_petty_things : Unit
 gllProof GermanLegalLean.StGB.Theft.Examples.home_burglary_ranges : Unit
 gllProof GermanLegalLean.StGB.Theft.Examples.missing_intent_to_appropriate_is_no_theft : Unit
@@ -665,6 +1035,38 @@ gllProof GermanLegalLean.StGB.TimeAndPlace.Examples.repeal_before_decision_ends_
 gllProof GermanLegalLean.StGB.TimeAndPlace.Examples.result_or_intended_result_in_germany_suffices : Unit
 gllProof GermanLegalLean.StGB.TimeAndPlace.Examples.temporary_law_survives_its_expiry_unless_provided_otherwise : Unit
 gllProof GermanLegalLean.StGB.TimeAndPlace.Examples.time_of_result_does_not_change_the_applicable_law : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316 : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.danger_must_be_concrete_and_conduct_listed : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.drunk_driving_without_danger_is_only_paragraph_316 : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.enabling_needs_every_step_and_no_frustration : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.justified_departure_needs_later_enabling : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.negligence_combinations_of_paragraph_315c_3 : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.negligent_drunk_driving_needs_no_intent : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.no_interest_no_offence : Unit
+gllProof
+  GermanLegalLean.StGB.TrafficOffences.Examples.relief_needs_all_conditions_and_mitigates_to_two_thirds_of_the_range : Unit
+gllProof GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2 : Unit
+gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.entry_without_consent_is_trespass : Unit
+gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.public_interest_replaces_the_complaint_for_damage_only : Unit
+gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.refusing_to_leave_is_trespass : Unit
+gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.smashing_a_window_is_damage : Unit
+gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.temporary_or_trivial_change_is_no_alteration : Unit
+'GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning' does not depend on any axioms
 'GermanLegalLean.StGB.Theft.Examples.breaking_in_is_a_regular_example_but_not_for_petty_things' does not depend on any axioms
 'GermanLegalLean.StGB.Theft.Examples.home_burglary_ranges' does not depend on any axioms
 'GermanLegalLean.StGB.Theft.Examples.missing_intent_to_appropriate_is_no_theft' does not depend on any axioms
@@ -712,3 +1114,54 @@ gllProof GermanLegalLean.StGB.TimeAndPlace.Examples.time_of_result_does_not_chan
 'GermanLegalLean.StGB.TimeAndPlace.candidates' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.TimeAndPlace.lawAt' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.TimeAndPlace.mildest' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.TrafficOffences.Accident.enabling' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Accident.findings' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Accident.laterDuty' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Accident.leaving' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Accident.relief' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Accident.scene' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Accident.waitedOut' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.danger' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.deliberate' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.displaced' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.drunkBase' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.drunkIntentional' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.drunkNegligent' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.endangerment' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.findings' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.intentionalNr1' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.intentionalNr2' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.negligentBoth' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.negligentDanger' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.notDisplaced' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.recklessConduct' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.road' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Drive.unfitConduct' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.danger_must_be_concrete_and_conduct_listed' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.drunk_driving_without_danger_is_only_paragraph_316' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.enabling_needs_every_step_and_no_frustration' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.justified_departure_needs_later_enabling' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.negligence_combinations_of_paragraph_315c_3' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.negligent_drunk_driving_needs_no_intent' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.no_interest_no_offence' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.relief_needs_all_conditions_and_mitigates_to_two_thirds_of_the_range' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.accidentRange' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.dangerRange' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.drunkRange' does not depend on any axioms
+'GermanLegalLean.StGB.TrafficOffences.negligentDangerRange' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Examples.entry_without_consent_is_trespass' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Examples.public_interest_replaces_the_complaint_for_damage_only' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Examples.refusing_to_leave_is_trespass' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Examples.smashing_a_window_is_damage' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Examples.temporary_or_trivial_change_is_no_alteration' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Incident.appearance' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Incident.attempt' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Incident.damage' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Incident.damageComplaint' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Incident.findings' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Incident.trespass' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.Incident.trespassComplaint' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.damagePenalty' does not depend on any axioms
+'GermanLegalLean.StGB.TrespassAndDamage.trespassPenalty' does not depend on any axioms
