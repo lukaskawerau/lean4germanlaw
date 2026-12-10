@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "id": "innkeeper-liability",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InnkeeperLiabilityCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.InnkeeperLiability",
+    "GermanLegalLean.Verification.IndependentInnkeeperLiability"
+  ],
+  "limits": [
+    "Untersucht wird die Haftung des gewerbsmäßigen Gastwirts für eingebrachte Sachen des beherbergten Gastes (§§ 701–703 BGB) sowie das gesetzliche Gastwirtspfandrecht (§ 704 BGB).",
+    "Unbestimmte Rechtsbegriffe wie angemessene Frist (§ 701 Abs. 2 Nr. 2), Anschein der Bestellung (§ 701 Abs. 2 Satz 2), höhere Gewalt (§ 701 Abs. 3), Übermäßigkeit nach Größe oder Rang (§ 702 Abs. 3 Satz 1), Unverzüglichkeit (§ 703 Satz 1) und gewöhnliche Lebensverhältnisse (§ 704 Satz 2 i.V.m. § 562a Satz 2) werden als eigenständige Fallfeststellungen erfasst.",
+    "Der in § 702 Abs. 1 festgelegte Haftungsrahmen von 600 EUR (60.000 Cent) bis 3.500 EUR (350.000 Cent) beziehungsweise 800 EUR (80.000 Cent) für Geld, Wertpapiere und Kostbarkeiten wird in ganzen Cent exakt berechnet. Weiteres allgemeines Schadensrecht (§§ 249 ff., 254 BGB) und Verwertungsregeln außerhalb der §§ 562 Abs. 1 Satz 2, 562a bis 562d bleiben Anschlussmaterien."
+  ],
+  "sections": [
+    {
+      "paragraph": "701",
+      "xmlDocumentId": "BJNR001950896BJNE072802377",
+      "sha256": "f429de6fd9392434dd386d82a25255e94a349c4626e7d3b235e55716684e178e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.701.1.commercial-innkeeper-strict-liability",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Gastwirt, der gewerbsmäßig Fremde zur Beherbergung aufnimmt, hat den Schaden zu ersetzen, der durch den Verlust, die Zerstörung oder die Beschädigung von Sachen entsteht, die ein im Betrieb dieses Gewerbes aufgenommener Gast eingebracht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.partiesAndEventBound",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.strictLiabilityBasis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.innkeeper_introduction_exclusions_and_caps_work_distinctly",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_exclusions_and_unappointed_staff_prevent_strict_liability"
+          ],
+          "caseIds": [
+            "701-innkeeper-701-regelfall-zimmer",
+            "701-innkeeper-701-kfz-ausgeschlossen",
+            "701-innkeeper-701-hoehere-gewalt"
+          ],
+          "premises": [
+            "Gewerbsmäßige Beherbergung, Aufnahme des Gastes im Betrieb dieses Gewerbes sowie Verlust, Zerstörung oder Beschädigung sind dem konkreten Fall zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.701.2.1.introduced-during-accommodation-or-outside-custody",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Sachen, welche in der Zeit, in der der Gast zur Beherbergung aufgenommen ist, in die Gastwirtschaft oder an einen von dem Gastwirt oder dessen Leuten angewiesenen oder von dem Gastwirt allgemein hierzu bestimmten Ort außerhalb der Gastwirtschaft gebracht oder sonst außerhalb der Gastwirtschaft von dem Gastwirt oder dessen Leuten in Obhut genommen sind,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.introducedGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.innkeeper_introduction_exclusions_and_caps_work_distinctly",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_exclusions_and_unappointed_staff_prevent_strict_liability"
+          ],
+          "caseIds": [
+            "701-innkeeper-701-regelfall-zimmer"
+          ],
+          "premises": [
+            "Verbringen in die Gastwirtschaft, an einen angewiesenen oder allgemein bestimmten Ort oder Übernahme in Obhut während der Beherbergungszeit."
+          ]
+        },
+        {
+          "id": "bgb.701.2.2.custody-within-reasonable-period-before-or-after",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Sachen, welche innerhalb einer angemessenen Frist vor oder nach der Zeit, in der der Gast zur Beherbergung aufgenommen war, von dem Gastwirt oder seinen Leuten in Obhut genommen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.introducedGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.innkeeper_introduction_exclusions_and_caps_work_distinctly",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_exclusions_and_unappointed_staff_prevent_strict_liability"
+          ],
+          "caseIds": [
+            "701-innkeeper-701-obhut-vor-aufenthalt-anschein"
+          ],
+          "premises": [
+            "Obhutübernahme vor oder nach der Beherbergungszeit und Angemessenheit der Frist werden gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.701.2.2.staff-appointed-or-ostensibly-appointed",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Falle einer Anweisung oder einer Übernahme der Obhut durch Leute des Gastwirts gilt dies jedoch nur, wenn sie dazu bestellt oder nach den Umständen als dazu bestellt anzusehen waren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.StaffAuthority.authorized",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.introducedGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.innkeeper_introduction_exclusions_and_caps_work_distinctly",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_exclusions_and_unappointed_staff_prevent_strict_liability"
+          ],
+          "caseIds": [
+            "701-innkeeper-701-obhut-vor-aufenthalt-anschein"
+          ],
+          "premises": [
+            "Tatsächliche Bestellung der Leute oder nach den Umständen begründeter Rechtsschein der Bestellung."
+          ]
+        },
+        {
+          "id": "bgb.701.3.exclusion-for-guest-companion-item-nature-or-force-majeure",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht tritt nicht ein, wenn der Verlust, die Zerstörung oder die Beschädigung von dem Gast, einem Begleiter des Gastes oder einer Person, die der Gast bei sich aufgenommen hat, oder durch die Beschaffenheit der Sachen oder durch höhere Gewalt verursacht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.noCauseExclusion",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.strictLiabilityBasis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.innkeeper_introduction_exclusions_and_caps_work_distinctly",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_exclusions_and_unappointed_staff_prevent_strict_liability"
+          ],
+          "caseIds": [
+            "701-innkeeper-701-regelfall-zimmer",
+            "701-innkeeper-701-hoehere-gewalt"
+          ],
+          "premises": [
+            "Ausschlussursachen (Gast, Begleiter, Gastbesucher, Sachbeschaffenheit, höhere Gewalt) werden ausdrücklich geprüft."
+          ]
+        },
+        {
+          "id": "bgb.701.4.exclusion-for-vehicles-items-in-vehicles-and-live-animals",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht erstreckt sich nicht auf Fahrzeuge, auf Sachen, die in einem Fahrzeug belassen worden sind, und auf lebende Tiere.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.ItemCategory.coveredBy701",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.strictLiabilityBasis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.innkeeper_introduction_exclusions_and_caps_work_distinctly",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_exclusions_and_unappointed_staff_prevent_strict_liability"
+          ],
+          "caseIds": [
+            "701-innkeeper-701-regelfall-zimmer",
+            "701-innkeeper-701-kfz-ausgeschlossen"
+          ],
+          "premises": [
+            "Einordnung als reguläre Sache, Wertsache, Fahrzeug, im Fahrzeug belassene Sache oder lebendes Tier."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "702",
+      "xmlDocumentId": "BJNR001950896BJNE072903377",
+      "sha256": "ecc3d1a6d2dffac35dde7fd4bbc7c2bbccff3a968b3c91299336cc85513d7523",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.702.1.statutory-cap-100x-daily-rate-with-600-to-3500-and-800-valuables",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gastwirt haftet auf Grund des § 701 nur bis zu einem Betrag, der dem Hundertfachen des Beherbergungspreises für einen Tag entspricht, jedoch mindestens bis zu dem Betrag von 600 Euro und höchstens bis zu dem Betrag von 3.500 Euro; für Geld, Wertpapiere und Kostbarkeiten tritt an die Stelle von 3.500 Euro der Betrag von 800 Euro.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.statutoryCapCents",
+            "GermanLegalLean.BGB.InnkeeperLiability.ItemCategory.capCategoryOption",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.recoverableLimitCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiability.statutoryCapCents_lower_bound",
+            "GermanLegalLean.BGB.InnkeeperLiability.statutoryCapCents_regular_upper_bound",
+            "GermanLegalLean.BGB.InnkeeperLiability.statutoryCapCents_valuables_upper_bound",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_cap_bounds_clamp_floor_regular_and_valuables_exactly"
+          ],
+          "caseIds": [
+            "701-innkeeper-701-regelfall-zimmer",
+            "701-innkeeper-701-obhut-vor-aufenthalt-anschein",
+            "701-innkeeper-702-wertsachen-800-grenze"
+          ],
+          "premises": [
+            "Tagesbeherbergungspreis, Schadenshöhe und Sachkategorie (regelmäßig vs. Geld/Wertpapiere/Kostbarkeiten) sind beziffert."
+          ]
+        },
+        {
+          "id": "bgb.702.2.1.unlimited-liability-on-fault-of-innkeeper-or-staff",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn der Verlust, die Zerstörung oder die Beschädigung von ihm oder seinen Leuten verschuldet ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.faultEstablished",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.unlimitedLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+          ],
+          "caseIds": [
+            "701-innkeeper-702a-erlass-ueber-hoechstbetrag",
+            "701-innkeeper-702a-erlass-grobe-fahrlaessigkeit",
+            "701-innkeeper-701-regelfall-zimmer"
+          ],
+          "premises": [
+            "Verschuldensstufe des Gastwirts oder seiner Leute (kein Verschulden, leichte Fahrlässigkeit, grobe Fahrlässigkeit oder Vorsatz)."
+          ]
+        },
+        {
+          "id": "bgb.702.2.2.unlimited-liability-on-safekeeping-or-wrongful-refusal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "wenn es sich um eingebrachte Sachen handelt, die er zur Aufbewahrung übernommen oder deren Übernahme zur Aufbewahrung er entgegen der Vorschrift des Absatzes 3 abgelehnt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.safekeepingAccepted",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.wrongfulRefusalOfSafekeeping",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.unlimitedLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+          ],
+          "caseIds": [
+            "701-innkeeper-702-aufbewahrung-versiegelt",
+            "701-innkeeper-702-verweigerung-aufbewahrung",
+            "701-innkeeper-701-regelfall-zimmer"
+          ],
+          "premises": [
+            "Übernahme zur Aufbewahrung oder gesetzlich unzulässige Ablehnung trotz bestehender Pflicht nach § 702 Abs. 3."
+          ]
+        },
+        {
+          "id": "bgb.702.3.1.duty-to-accept-valuables-for-safekeeping-with-exceptions",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gastwirt ist verpflichtet, Geld, Wertpapiere, Kostbarkeiten und andere Wertsachen zur Aufbewahrung zu übernehmen, es sei denn, dass sie im Hinblick auf die Größe oder den Rang der Gastwirtschaft von übermäßigem Wert oder Umfang oder dass sie gefährlich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.ItemCategory.isStatutoryValuableForSafekeeping",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.dutyToAcceptSafekeeping"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+          ],
+          "caseIds": [
+            "701-innkeeper-702-aufbewahrung-versiegelt",
+            "701-innkeeper-702-verweigerung-aufbewahrung"
+          ],
+          "premises": [
+            "Eigenschaft als Geld, Wertpapiere, Kostbarkeiten oder andere Wertsachen sowie Prüfung von Übermäßigkeit und Gefährlichkeit."
+          ]
+        },
+        {
+          "id": "bgb.702.3.2.innkeeper-may-require-closed-or-sealed-container",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er kann verlangen, dass sie in einem verschlossenen oder versiegelten Behältnis übergeben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.safekeepingAccepted",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.wrongfulRefusalOfSafekeeping"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+          ],
+          "caseIds": [
+            "701-innkeeper-702-aufbewahrung-versiegelt",
+            "701-innkeeper-702-verweigerung-aufbewahrung"
+          ],
+          "premises": [
+            "Verlangen nach einem verschlossenen oder versiegelten Behältnis und Erfüllung durch den Gast."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "702a",
+      "xmlDocumentId": "BJNR001950896BJNE073002377",
+      "sha256": "8921ada89a0a5f14cf8940397d3dfbabf8ab32b8d47a6430d8f18bc057ad1414",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.702a.1.1.advance-waiver-valid-only-above-702-1-cap",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Haftung des Gastwirts kann im Voraus nur erlassen werden, soweit sie den nach § 702 Abs. 1 maßgeblichen Höchstbetrag übersteigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.effectiveExcessWaiver",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.recoverableLimitCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.statutory_cap_never_undercuts_effective_waiver",
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+          ],
+          "caseIds": [
+            "701-innkeeper-702a-erlass-ueber-hoechstbetrag",
+            "701-innkeeper-702a-erlass-grobe-fahrlaessigkeit",
+            "701-innkeeper-702a-erlass-formnichtig-agb"
+          ],
+          "premises": [
+            "Reichweite der Voraus-Verzichtserklärung gegenüber dem nach § 702 Abs. 1 geltenden Höchstbetrag."
+          ]
+        },
+        {
+          "id": "bgb.702a.1.2.no-advance-waiver-for-intent-gross-negligence-or-wrongful-refusal",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auch insoweit kann sie nicht erlassen werden für den Fall, dass der Verlust, die Zerstörung oder die Beschädigung von dem Gastwirt oder von Leuten des Gastwirts vorsätzlich oder grob fahrlässig verursacht wird oder dass es sich um Sachen handelt, deren Übernahme zur Aufbewahrung der Gastwirt entgegen der Vorschrift des § 702 Abs. 3 abgelehnt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.grossFaultEstablished",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.wrongfulRefusalOfSafekeeping",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.effectiveExcessWaiver"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+          ],
+          "caseIds": [
+            "701-innkeeper-702a-erlass-grobe-fahrlaessigkeit",
+            "701-innkeeper-702-verweigerung-aufbewahrung",
+            "701-innkeeper-702a-erlass-ueber-hoechstbetrag"
+          ],
+          "premises": [
+            "Ausschluss jeden Voraus-Erlasses bei Vorsatz, grober Fahrlässigkeit oder pflichtwidriger Aufbewahrungsverweigerung."
+          ]
+        },
+        {
+          "id": "bgb.702a.2.written-separate-declaration-required-for-waiver",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erlass ist nur wirksam, wenn die Erklärung des Gastes schriftlich erteilt ist und wenn sie keine anderen Bestimmungen enthält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.advanceWaiverFormValid",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.effectiveExcessWaiver"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+          ],
+          "caseIds": [
+            "701-innkeeper-702a-erlass-ueber-hoechstbetrag",
+            "701-innkeeper-702a-erlass-formnichtig-agb"
+          ],
+          "premises": [
+            "Schriftform der Verzichtserklärung des Gastes und Freiheit von anderen Bestimmungen im selben Dokument."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "703",
+      "xmlDocumentId": "BJNR001950896BJNE073102377",
+      "sha256": "68ace1571dea007f95cbd59e3364facab0ad21d1fa5f16574767a36691108c41",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.703.1.claim-extinguished-without-immediate-notice-after-knowledge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der dem Gast auf Grund der §§ 701, 702 zustehende Anspruch erlischt, wenn nicht der Gast unverzüglich, nachdem er von dem Verlust, der Zerstörung oder der Beschädigung Kenntnis erlangt hat, dem Gastwirt Anzeige macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.claimExtinguishedByLateNotice",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.claimNotExtinguished",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.claimSurvivesForCap"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+          ],
+          "caseIds": [
+            "701-innkeeper-703-verspaetete-anzeige-erloschen",
+            "701-innkeeper-701-regelfall-zimmer"
+          ],
+          "premises": [
+            "Kenntnis des Gastes von dem Schadenereignis und unverzügliche Anzeige gegenüber dem Gastwirt."
+          ]
+        },
+        {
+          "id": "bgb.703.2.claim-preserved-on-safekeeping-or-fault",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn die Sachen von dem Gastwirt zur Aufbewahrung übernommen waren oder wenn der Verlust, die Zerstörung oder die Beschädigung von ihm oder seinen Leuten verschuldet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.claimPreservedAgainstLateNotice",
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.claimPreservedUnder703Sentence2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+          ],
+          "caseIds": [
+            "701-innkeeper-703-verspaetete-anzeige-aufbewahrung",
+            "701-innkeeper-702a-erlass-ueber-hoechstbetrag"
+          ],
+          "premises": [
+            "Übernahme zur Aufbewahrung durch den Gastwirt oder Verschulden des Gastwirts beziehungsweise seiner Leute."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "704",
+      "xmlDocumentId": "BJNR001950896BJNE073203377",
+      "sha256": "4beb51bf2a4e7ff662b394e9629d48517026aecdcbd62c36569f1d81399ede77",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.704.1.innkeeper-lien-on-introduced-items-for-guest-claims",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gastwirt hat für seine Forderungen für Wohnung und andere dem Gast zur Befriedigung seiner Bedürfnisse gewährte Leistungen, mit Einschluss der Auslagen, ein Pfandrecht an den eingebrachten Sachen des Gastes.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperClaimKind.eligible",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.arose"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+          ],
+          "caseIds": [
+            "701-innkeeper-704-pfandrecht-entstanden",
+            "701-innkeeper-704-unpfaendbare-sache"
+          ],
+          "premises": [
+            "Forderung für Wohnung, Bedürfnisbefriedigung oder Auslagen sowie Eigentum des Gastes an der eingebrachten Sache."
+          ]
+        },
+        {
+          "id": "bgb.704.2.corresponding-application-of-562-1-2-and-562a-to-562d",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die für das Pfandrecht des Vermieters geltenden Vorschriften des § 562 Abs. 1 Satz 2 und der §§ 562a bis 562d finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.mayObjectToRemoval",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.preservedDespiteRemoval",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.extinguishedByRemoval",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.avertedBySecurity",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.activeAndEnforceable",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.blockedAgainstThirdPartyLevy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+          ],
+          "caseIds": [
+            "701-innkeeper-704-pfandrecht-entstanden",
+            "701-innkeeper-704-unpfaendbare-sache",
+            "701-innkeeper-704-sicherheit-wendets-ab",
+            "701-innkeeper-704-drittpfand-jahresgrenze",
+            "701-innkeeper-704-gewoehnliche-entfernung"
+          ],
+          "premises": [
+            "Pfändbarkeit (§ 562 Abs. 1 Satz 2), Entfernung und Widerspruch (§ 562a), Monatsfrist nach Kenntnis (§ 562b), Abwendung durch Sicherheit (§ 562c) sowie Jahresgrenze bei Drittpfändung (§ 562d)."
+          ]
+        }
+      ]
+    }
+  ]
+}
