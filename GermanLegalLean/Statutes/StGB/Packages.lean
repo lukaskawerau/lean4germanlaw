@@ -1,26 +1,32 @@
 import GermanLegalLean.Statutes.StGB.AttemptAndWithdrawal
+import GermanLegalLean.Statutes.StGB.BodilyHarm
 import GermanLegalLean.Statutes.StGB.Concurrence
 import GermanLegalLean.Statutes.StGB.CriminalComplaint
 import GermanLegalLean.Statutes.StGB.DrivingBan
 import GermanLegalLean.Statutes.StGB.EnforcementLimitation
 import GermanLegalLean.Statutes.StGB.Fine
 import GermanLegalLean.Statutes.StGB.ForeignActs
+import GermanLegalLean.Statutes.StGB.Fraud
+import GermanLegalLean.Statutes.StGB.Homicide
 import GermanLegalLean.Statutes.StGB.IntentMistakeAndCulpability
+import GermanLegalLean.Statutes.StGB.LibertyOffences
 import GermanLegalLean.Statutes.StGB.Limitation
 import GermanLegalLean.Statutes.StGB.MeasureDuration
 import GermanLegalLean.Statutes.StGB.Mitigation
 import GermanLegalLean.Statutes.StGB.OmissionAgencyAndParliament
 import GermanLegalLean.Statutes.StGB.Participation
 import GermanLegalLean.Statutes.StGB.Probation
+import GermanLegalLean.Statutes.StGB.Robbery
 import GermanLegalLean.Statutes.StGB.SelfDefenceAndNecessity
 import GermanLegalLean.Statutes.StGB.SentencingThresholds
 import GermanLegalLean.Statutes.StGB.Theft
 import GermanLegalLean.Statutes.StGB.TimeAndPlace
+import GermanLegalLean.Statutes.StGB.TrespassAndDamage
 
 namespace GermanLegalLean.StGB
 
 def pinnedNormSet : String := "stgb-gii-xml-20260928220002"
 
-def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, SelfDefenceAndNecessity.package]
+def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, BodilyHarm.package, Homicide.package, Fraud.package, TrespassAndDamage.package, Robbery.package, LibertyOffences.package, SelfDefenceAndNecessity.package]
 
 end GermanLegalLean.StGB
