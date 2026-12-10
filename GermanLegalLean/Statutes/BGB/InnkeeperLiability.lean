@@ -7,8 +7,8 @@ open Obligations (Datum)
 open PerformanceBreach (Occurrence)
 
 abbrev strictLiabilitySource := "bgb.701.1.commercial-innkeeper-strict-liability"
-abbrev introducedDuringStaySource := "bgb.701.2.1.introduced-during-accommodation-or-outside-custody"
-abbrev introducedAdjacentPeriodSource := "bgb.701.2.2.custody-within-reasonable-period-before-or-after"
+abbrev introducedDuringStaySource := "bgb.701.2.1.1.introduced-during-accommodation-or-outside-custody"
+abbrev introducedAdjacentPeriodSource := "bgb.701.2.1.2.custody-within-reasonable-period-before-or-after"
 abbrev staffAuthoritySource := "bgb.701.2.2.staff-appointed-or-ostensibly-appointed"
 abbrev causeExclusionSource := "bgb.701.3.exclusion-for-guest-companion-item-nature-or-force-majeure"
 abbrev excludedObjectsSource := "bgb.701.4.exclusion-for-vehicles-items-in-vehicles-and-live-animals"
@@ -151,9 +151,16 @@ inductive WaiverAmountScope where
   | unknown | disputed
   deriving BEq, DecidableEq, Repr
 
+inductive WaiverAgreementKind where
+  | individualAgreement
+  | standardTermsAGB
+  | unknown | disputed
+  deriving BEq, DecidableEq, Repr
+
 structure AdvanceWaiver where
   agreedInAdvance : Evidence := .unknown
   amountScope : WaiverAmountScope := .unknown
+  agreementKind : WaiverAgreementKind := .unknown
   writtenDeclarationByGuest : Evidence := .unknown
   containsNoOtherProvisions : Evidence := .unknown
   deriving BEq, Repr
@@ -227,7 +234,7 @@ def LodgingCase.noCauseExclusion (c : LodgingCase) : Guard :=
     fact causeExclusionSource "Kein Ausschlussgrund nach § 701 Abs. 3 festgestellt" .yes
   | .guestOrCompanionOrGuestVisitor | .natureOfItem | .forceMajeure =>
     fact causeExclusionSource "Ausschlussgrund nach § 701 Abs. 3 greift ein" .no
-  | .unknown => gap causeExclusionSource "Verursachung durch Gast, Begleiter, Sachbeschaffenheit oder höhere Gewalt"
+  | .unknown => gap causeExclusionSource "Verursachung durch Gast, Begleiter, aufgenommene Person, Sachbeschaffenheit oder höhere Gewalt"
   | .disputed => fact causeExclusionSource "Verursachungsursache nach § 701 Abs. 3 ist streitig" .disputed
 
 def LodgingCase.strictLiabilityBasis (c : LodgingCase) : Guard := .all [
@@ -258,11 +265,8 @@ def LodgingCase.grossFaultEstablished (c : LodgingCase) : Guard :=
 
 def LodgingCase.safekeepingAccepted (c : LodgingCase) : Guard :=
   match c.safekeeping with
-  | .accepted false _ =>
+  | .accepted .. =>
     fact safekeepingUnlimitedSource "Sache vom Gastwirt zur Aufbewahrung übernommen" .yes
-  | .accepted true delivered => .all [
-    fact safekeepingUnlimitedSource "Sache vom Gastwirt zur Aufbewahrung übernommen" .yes,
-    fact sealedContainerSource "Übergabe im verlangten verschlossenen oder versiegelten Behältnis erfolgt" delivered]
   | .notRequested | .refused .. =>
     fact safekeepingUnlimitedSource "Keine Übernahme zur Aufbewahrung erfolgt" .no
   | .unknown => gap safekeepingUnlimitedSource "Aufbewahrungsstatus nach § 702 Abs. 2 Nr. 2"
@@ -307,18 +311,41 @@ def LodgingCase.effectiveExcessWaiver (c : LodgingCase) : Guard :=
   match c.waiver with
   | none =>
     fact waiverOnlyAboveCapSource "Kein im Voraus vereinbarter Haftungserlass" .no
-  | some w => .all [
-    fact waiverOnlyAboveCapSource "Erlass im Voraus vereinbart" w.agreedInAdvance,
-    (match w.amountScope with
-     | .onlyAboveStatutoryCap =>
-       fact waiverOnlyAboveCapSource "Erlass betrifft ausschließlich den den Höchstbetrag nach § 702 Abs. 1 übersteigenden Teil" .yes
-     | .fullLiabilityIncludingStatutoryCap =>
-       fact waiverOnlyAboveCapSource "Erlass umfasst unzulässig die Haftung innerhalb des Höchstbetrags nach § 702 Abs. 1" .no
-     | .unknown => gap waiverOnlyAboveCapSource "Reichweite des Voraus-Erlasses gegenüber § 702 Abs. 1"
-     | .disputed => fact waiverOnlyAboveCapSource "Reichweite des Erlasses ist streitig" .disputed),
-    .deny c.grossFaultEstablished,
-    .deny c.wrongfulRefusalOfSafekeeping,
-    LodgingCase.advanceWaiverFormValid w]
+  | some w =>
+    match w.agreedInAdvance with
+    | .no =>
+      gap waiverOnlyAboveCapSource
+        "Nachträglicher Haftungserlass nach Schadenseintritt unterliegt § 397 BGB (Anschlussfrage außerhalb von § 702a)"
+    | .unknown =>
+      gap waiverOnlyAboveCapSource
+        "Zeitpunkt der Erlassvereinbarung (im Voraus nach § 702a vs. nachträglich nach § 397 BGB)"
+    | .disputed =>
+      fact waiverOnlyAboveCapSource "Vereinbarung eines Voraus-Erlasses ist streitig" .disputed
+    | .yes => .all [
+      fact waiverOnlyAboveCapSource "Erlass im Voraus vereinbart" .yes,
+      (match w.amountScope with
+       | .onlyAboveStatutoryCap =>
+         fact waiverOnlyAboveCapSource
+           "Erlass betrifft ausschließlich den den Höchstbetrag nach § 702 Abs. 1 übersteigenden Teil" .yes
+       | .fullLiabilityIncludingStatutoryCap =>
+         match w.agreementKind with
+         | .individualAgreement =>
+           fact waiverOnlyAboveCapSource
+             "Individualvertraglicher Totalerlass wirkt nach § 702a Abs. 1 Satz 1 teilwirksam nur für den den Höchstbetrag übersteigenden Teil" .yes
+         | .standardTermsAGB =>
+           fact waiverOnlyAboveCapSource
+             "Übermäßiger Totalerlass in AGB ist mangels geltungserhaltender Reduktion (§ 306 BGB) insgesamt unwirksam" .no
+         | .unknown =>
+           gap waiverOnlyAboveCapSource
+             "Einordnung des über den Höchstbetrag hinausgehenden Voraus-Erlasses als Individualabrede oder AGB (§ 306 BGB)"
+         | .disputed =>
+           fact waiverOnlyAboveCapSource
+             "Einordnung des Totalerlasses als Individualabrede oder AGB ist streitig" .disputed
+       | .unknown => gap waiverOnlyAboveCapSource "Reichweite des Voraus-Erlasses gegenüber § 702 Abs. 1"
+       | .disputed => fact waiverOnlyAboveCapSource "Reichweite des Erlasses ist streitig" .disputed),
+      .deny c.grossFaultEstablished,
+      .deny c.wrongfulRefusalOfSafekeeping,
+      LodgingCase.advanceWaiverFormValid w]
 
 def LodgingCase.claimPreservedAgainstLateNotice (c : LodgingCase) : Guard :=
   .any [c.safekeepingAccepted, c.faultEstablished]
@@ -347,29 +374,30 @@ def LodgingCase.claimSurvivesForCap (c : LodgingCase) : Guard := .all [
 def LodgingCase.recoverableLimitCents (c : LodgingCase) : Guard × Option Nat :=
   let basis := c.claimSurvivesForCap
   if !basis.established then (basis, none)
+  else if c.waiver.any (fun w => w.agreedInAdvance != .yes) then
+    (c.effectiveExcessWaiver, none)
   else match c.damageCents.value?, c.dailyLodgingRateCents.value?, c.category.capCategoryOption with
   | some damage, some rate, some cat =>
     let cap := statutoryCapCents rate cat
-    if c.unlimitedLiability.established && !(c.effectiveExcessWaiver.established) then
-      if c.unlimitedLiability.established && c.effectiveExcessWaiver.established false then
-        (.all [basis, c.unlimitedLiability], some damage)
-      else if c.waiver.isNone then
-        (.all [basis, c.unlimitedLiability], some damage)
+    if c.unlimitedLiability.established then
+      if c.effectiveExcessWaiver.established then
+        (.all [basis, c.effectiveExcessWaiver], some (min damage cap))
+      else if c.effectiveExcessWaiver.established false then
+        (.all [basis, c.unlimitedLiability, .deny c.effectiveExcessWaiver], some damage)
+      else if damage ≤ cap then
+        (basis, some damage)
       else
-        -- Waiver is present and not refuted (open/disputed) -> keep result open!
         (.all [basis, c.unlimitedLiability, .deny c.effectiveExcessWaiver], none)
-    else if c.unlimitedLiability.established && c.effectiveExcessWaiver.established then
-      (.all [basis, c.effectiveExcessWaiver], some (min damage cap))
     else if c.unlimitedLiability.established false then
       (.all [basis, .deny c.unlimitedLiability], some (min damage cap))
+    else if damage ≤ cap then
+      (basis, some damage)
     else
-      -- Unlimited status is still open/disputed and damage exceeds cap -> keep amount open if damage > cap
-      if damage ≤ cap then (basis, some damage)
-      else (.all [basis, c.unlimitedLiability], none)
+      (.all [basis, c.unlimitedLiability], none)
   | _, _, _ =>
     (gap statutoryCapSource "Schadensbetrag, Tagesbeherbergungspreis und Sachkategorie festgestellt", none)
 
-theorem LodgingCase.statutory_cap_never_undercuts_effective_waiver
+theorem LodgingCase.recoverableLimitCents_at_least_capped_damage
     (c : LodgingCase) (damage rate limit : Nat) (cat : CapCategory)
     (hDam : c.damageCents = .found damage)
     (hRate : c.dailyLodgingRateCents = .found rate)
@@ -380,13 +408,15 @@ theorem LodgingCase.statutory_cap_never_undercuts_effective_waiver
   simp only [recoverableLimitCents, hBasis, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
     hDam, hRate, hCat, Datum.value?] at hRes
   split at hRes
+  · cases hRes
   · split at hRes
-    · cases hRes; exact Nat.min_le_left _ _
     · split at hRes
-      · cases hRes; exact Nat.min_le_left _ _
-      · cases hRes
-  · split at hRes
-    · cases hRes; exact Nat.le_refl _
+      · cases hRes; exact Nat.le_refl _
+      · split at hRes
+        · cases hRes; exact Nat.min_le_left _ _
+        · split at hRes
+          · cases hRes; exact Nat.min_le_left _ _
+          · cases hRes
     · split at hRes
       · cases hRes; exact Nat.le_refl _
       · split at hRes
@@ -409,6 +439,13 @@ def InnkeeperClaimKind.eligible : InnkeeperClaimKind → Guard
   | .unknown => gap innkeeperLienSource "Art der Forderung des Gastwirts nach § 704 Satz 1"
   | .disputed => fact innkeeperLienSource "Einordnung der Forderung nach § 704 Satz 1 ist streitig" .disputed
 
+inductive LienSecurity where
+  | nonePosted (confirmedAbsent : Evidence)
+  | wholeEnforcement (sufficient : Evidence)
+  | singleItem (postedCents itemValueCents : Nat) (valuesVerified : Evidence)
+  | unknown | disputed
+  deriving BEq, Repr
+
 structure InnkeeperLien where
   caseId : String
   innkeeper : String
@@ -422,12 +459,13 @@ structure InnkeeperLien where
   belongsToGuest : Evidence := .unknown
   attachableInThisState : Evidence := .unknown
   removedFromPremises : Evidence := .unknown
+  guestDepartingOrDeparted : Evidence := .unknown
   unawareAtRemoval : Evidence := .unknown
   validObjectionRaised : Evidence := .unknown
   removalConsistentWithOrdinaryLife : Evidence := .unknown
   remainingItemsPlainlySuffice : Evidence := .unknown
   oneMonthExpiredAfterKnowledgeWithoutSuit : Evidence := .unknown
-  sufficientSecurityPosted : Evidence := .unknown
+  security : LienSecurity := .unknown
   leviedByThirdPartyCreditor : Evidence := .unknown
   claimOlderThanOneYearBeforeLevy : Evidence := .unknown
   deriving Repr
@@ -451,14 +489,16 @@ def InnkeeperLien.mayObjectToRemoval (l : InnkeeperLien) : Guard := .all [
     fact innkeeperLienAppliedRulesSource "Zurückbleibende Sachen reichen zur Sicherung offenbar aus (§ 562a Satz 2)"
       l.remainingItemsPlainlySuffice])]
 
+def InnkeeperLien.removalPreservationGround (l : InnkeeperLien) : Guard := .any [
+  fact innkeeperLienAppliedRulesSource "Entfernung erfolgte ohne Wissen des Gastwirts (§ 562a Satz 1)" l.unawareAtRemoval,
+  .all [
+    l.mayObjectToRemoval,
+    fact innkeeperLienAppliedRulesSource "Gastwirt hat der Entfernung widersprochen (§ 562a Satz 1)" l.validObjectionRaised]]
+
 def InnkeeperLien.preservedDespiteRemoval (l : InnkeeperLien) : Guard := .all [
   l.arose,
   fact innkeeperLienAppliedRulesSource "Sache wurde von den Räumen oder dem Grundstück des Gastwirts entfernt" l.removedFromPremises,
-  .any [
-    fact innkeeperLienAppliedRulesSource "Entfernung erfolgte ohne Wissen des Gastwirts (§ 562a Satz 1)" l.unawareAtRemoval,
-    .all [
-      l.mayObjectToRemoval,
-      fact innkeeperLienAppliedRulesSource "Gastwirt hat der Entfernung widersprochen (§ 562a Satz 1)" l.validObjectionRaised]],
+  l.removalPreservationGround,
   .deny (fact innkeeperLienAppliedRulesSource
     "Monatsfrist ab Kenntnis ohne gerichtliche Geltendmachung abgelaufen (§ 562b Abs. 2 Satz 2)"
     l.oneMonthExpiredAfterKnowledgeWithoutSuit)]
@@ -467,21 +507,73 @@ def InnkeeperLien.extinguishedByRemoval (l : InnkeeperLien) : Guard := .all [
   l.arose,
   fact innkeeperLienAppliedRulesSource "Sache wurde entfernt" l.removedFromPremises,
   .any [
-    .deny (.any [
-      fact innkeeperLienAppliedRulesSource "Ohne Wissen entfernt" l.unawareAtRemoval,
-      .all [l.mayObjectToRemoval, fact innkeeperLienAppliedRulesSource "Unter Widerspruch entfernt" l.validObjectionRaised]]),
+    .deny l.removalPreservationGround,
     fact innkeeperLienAppliedRulesSource
       "Monatsfrist ab Kenntnis ohne gerichtliche Geltendmachung abgelaufen (§ 562b Abs. 2 Satz 2)"
       l.oneMonthExpiredAfterKnowledgeWithoutSuit]]
 
 def InnkeeperLien.avertedBySecurity (l : InnkeeperLien) : Guard := .all [
   l.arose,
-  fact innkeeperLienAppliedRulesSource "Abwendende oder einzelne Sache befreiende Sicherheit geleistet (§ 562c)" l.sufficientSecurityPosted]
+  match l.security with
+  | .wholeEnforcement sufficient =>
+    fact innkeeperLienAppliedRulesSource
+      "Ausreichende Sicherheit wendet die Geltendmachung des Pfandrechts ab (§ 562c Satz 1)" sufficient
+  | .singleItem .. => .bottom
+  | .nonePosted .yes =>
+    fact innkeeperLienAppliedRulesSource "Abwendende Sicherheitsleistung nach § 562c Satz 1 liegt vor" .no
+  | .nonePosted .disputed | .disputed =>
+    fact innkeeperLienAppliedRulesSource "Sicherheitsleistung nach § 562c Satz 1 ist streitig" .disputed
+  | _ => gap innkeeperLienAppliedRulesSource "Abwendende Sicherheitsleistung nach § 562c Satz 1"]
+
+def InnkeeperLien.itemReleasedBySecurity (l : InnkeeperLien) : Guard := .all [
+  l.arose,
+  match l.security with
+  | .singleItem posted worth verified => .all [
+    fact innkeeperLienAppliedRulesSource
+      "Wert der einzelnen Sache und Höhe der Sicherheit sind festgestellt (§ 562c Satz 2)" verified,
+    .check "Geleistete Sicherheit erreicht mindestens den Wert der einzelnen Sache (§ 562c Satz 2)"
+      (worth ≤ posted)]
+  | .wholeEnforcement _ => .bottom
+  | .nonePosted .yes =>
+    fact innkeeperLienAppliedRulesSource "Einzelsicherheit in Werthöhe nach § 562c Satz 2 liegt vor" .no
+  | .nonePosted .disputed | .disputed =>
+    fact innkeeperLienAppliedRulesSource "Einzelsicherheit nach § 562c Satz 2 ist streitig" .disputed
+  | _ => gap innkeeperLienAppliedRulesSource "Einzelsicherheit in Werthöhe nach § 562c Satz 2"]
+
+def InnkeeperLien.noBlockingSecurity (l : InnkeeperLien) : Guard :=
+  match l.security with
+  | .wholeEnforcement _ => .deny l.avertedBySecurity
+  | .singleItem .. => .deny l.itemReleasedBySecurity
+  | .nonePosted .yes =>
+    fact innkeeperLienAppliedRulesSource "Keine abwendende oder freigebende Sicherheit nach § 562c geleistet" .yes
+  | .nonePosted .disputed | .disputed =>
+    fact innkeeperLienAppliedRulesSource "Sicherheitsleistung nach § 562c ist streitig" .disputed
+  | _ => gap innkeeperLienAppliedRulesSource "Etwaige Sicherheitsleistung nach § 562c"
 
 def InnkeeperLien.activeAndEnforceable (l : InnkeeperLien) : Guard := .all [
   l.arose,
   .deny l.extinguishedByRemoval,
-  .deny l.avertedBySecurity]
+  l.noBlockingSecurity]
+
+def InnkeeperLien.mayPreventRemovalWithoutCourt (l : InnkeeperLien) : Guard := .all [
+  l.arose,
+  l.mayObjectToRemoval,
+  l.noBlockingSecurity,
+  .deny (fact innkeeperLienAppliedRulesSource "Sache wurde bereits aus der Gastwirtschaft entfernt" l.removedFromPremises)]
+
+def InnkeeperLien.mayTakePossessionOnDeparture (l : InnkeeperLien) : Guard := .all [
+  l.arose,
+  l.noBlockingSecurity,
+  .deny (fact innkeeperLienAppliedRulesSource "Sache wurde bereits aus der Gastwirtschaft entfernt" l.removedFromPremises),
+  fact innkeeperLienAppliedRulesSource "Gast reist ab (§ 704 Satz 2 i.V.m. § 562b Abs. 1 Satz 2)" l.guestDepartingOrDeparted]
+
+def InnkeeperLien.mayReclaimForReturn (l : InnkeeperLien) : Guard := .all [
+  l.preservedDespiteRemoval,
+  l.noBlockingSecurity]
+
+def InnkeeperLien.mayDemandPossessionAfterDeparture (l : InnkeeperLien) : Guard := .all [
+  l.mayReclaimForReturn,
+  fact innkeeperLienAppliedRulesSource "Gast ist abgereist (§ 704 Satz 2 i.V.m. § 562b Abs. 2 Satz 1)" l.guestDepartingOrDeparted]
 
 def InnkeeperLien.blockedAgainstThirdPartyLevy (l : InnkeeperLien) : Guard := .all [
   l.activeAndEnforceable,

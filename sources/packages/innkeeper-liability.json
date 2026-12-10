@@ -10,7 +10,9 @@
   "limits": [
     "Untersucht wird die Haftung des gewerbsmäßigen Gastwirts für eingebrachte Sachen des beherbergten Gastes (§§ 701–703 BGB) sowie das gesetzliche Gastwirtspfandrecht (§ 704 BGB).",
     "Unbestimmte Rechtsbegriffe wie angemessene Frist (§ 701 Abs. 2 Nr. 2), Anschein der Bestellung (§ 701 Abs. 2 Satz 2), höhere Gewalt (§ 701 Abs. 3), Übermäßigkeit nach Größe oder Rang (§ 702 Abs. 3 Satz 1), Unverzüglichkeit (§ 703 Satz 1) und gewöhnliche Lebensverhältnisse (§ 704 Satz 2 i.V.m. § 562a Satz 2) werden als eigenständige Fallfeststellungen erfasst.",
-    "Der in § 702 Abs. 1 festgelegte Haftungsrahmen von 600 EUR (60.000 Cent) bis 3.500 EUR (350.000 Cent) beziehungsweise 800 EUR (80.000 Cent) für Geld, Wertpapiere und Kostbarkeiten wird in ganzen Cent exakt berechnet. Weiteres allgemeines Schadensrecht (§§ 249 ff., 254 BGB) und Verwertungsregeln außerhalb der §§ 562 Abs. 1 Satz 2, 562a bis 562d bleiben Anschlussmaterien."
+    "Der in § 702 Abs. 1 festgelegte Haftungsrahmen von 600 EUR (60.000 Cent) bis 3.500 EUR (350.000 Cent) beziehungsweise 800 EUR (80.000 Cent) für Geld, Wertpapiere und Kostbarkeiten wird in ganzen Cent exakt berechnet. Der Höchstbetrag gilt einheitlich je Schadensereignis und nicht je einzelnem Gegenstand; bei Geld, Wertpapieren und Kostbarkeiten tritt 800 EUR an die Stelle von 3.500 EUR (keine Addition zu 4.300 EUR). Das Modell bewertet jeweils einen einzelnen Schadensposten; allgemeines Schadensrecht (§§ 249 ff., 254 BGB) bleibt Anschlussmaterie.",
+    "Beim über den Höchstbetrag hinausgehenden Voraus-Erlass (§ 702a Abs. 1 Satz 1) trennt das Modell zwischen Individualabrede (Teilwirksamkeit für den den Höchstbetrag übersteigenden Teil) und AGB (Gesamtunwirksamkeit wegen § 306 BGB ohne geltungserhaltende Reduktion); bleibt die Vertragsart ungeklärt, bleibt das Ergebnis offen. Ein erst nach Schadenseintritt vereinbarter Erlass unterfällt § 397 BGB und bleibt als Anschlussfrage außerhalb von § 702a offen.",
+    "Für § 704 Satz 2 sind Unpfändbarkeit (§ 562 Abs. 1 Satz 2), Entfernung und Widerspruch (§ 562a), Selbsthilfe zur Verhinderung der Entfernung und Inbesitznahme bei Abreise (§ 562b Abs. 1), Herausgabe- und Besitzüberlassungsanspruch (§ 562b Abs. 2 Satz 1), Gesamtabwendung und wertbezogene Einzelfreigabe durch Sicherheitsleistung (§ 562c Satz 1 und 2) sowie die Drittpfändungssperre (§ 562d) eigenständig modelliert. Entsprechend dem Wortlaut des § 562a Satz 2 und dem Paket LandlordLien sperren gewöhnliche Lebensverhältnisse oder offenbar ausreichende Restsachen das Widerspruchsrecht; eine etwaige teleologische Erstreckung auf Entfernungen ohne Wissen des Gastwirts bleibt eine externe Auslegungsfrage. Der Ablauf der Monatsfrist (§ 562b Abs. 2 Satz 2) und die Einjahresgrenze vor Drittpfändung (§ 562d) sind als eigenständige boolesche Fallfeststellungen statt kalendarischer Datumsarithmetik abgebildet; Verwertungsregeln außerhalb dieser Normen bleiben Anschlussmaterien."
   ],
   "sections": [
     {
@@ -44,7 +46,7 @@
           ]
         },
         {
-          "id": "bgb.701.2.1.introduced-during-accommodation-or-outside-custody",
+          "id": "bgb.701.2.1.1.introduced-during-accommodation-or-outside-custody",
           "absatz": "2",
           "satz": 1,
           "nummer": 1,
@@ -65,7 +67,7 @@
           ]
         },
         {
-          "id": "bgb.701.2.2.custody-within-reasonable-period-before-or-after",
+          "id": "bgb.701.2.1.2.custody-within-reasonable-period-before-or-after",
           "absatz": "2",
           "satz": 1,
           "nummer": 2,
@@ -127,7 +129,7 @@
             "701-innkeeper-701-hoehere-gewalt"
           ],
           "premises": [
-            "Ausschlussursachen (Gast, Begleiter, Gastbesucher, Sachbeschaffenheit, höhere Gewalt) werden ausdrücklich geprüft."
+            "Ausschlussursachen (Gast, Begleiter, Person, die der Gast bei sich aufgenommen hat, Sachbeschaffenheit, höhere Gewalt) werden ausdrücklich geprüft."
           ]
         },
         {
@@ -177,7 +179,7 @@
             "GermanLegalLean.BGB.InnkeeperLiability.statutoryCapCents_lower_bound",
             "GermanLegalLean.BGB.InnkeeperLiability.statutoryCapCents_regular_upper_bound",
             "GermanLegalLean.BGB.InnkeeperLiability.statutoryCapCents_valuables_upper_bound",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_cap_bounds_clamp_floor_regular_and_valuables_exactly"
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.statutory_cap_exact_thresholds_and_damage_cap_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-701-regelfall-zimmer",
@@ -200,8 +202,8 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.unlimitedLiability"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_safekeeping_and_waiver_barriers_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.advance_waiver_scope_agreement_kind_form_and_post_loss_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-702a-erlass-ueber-hoechstbetrag",
@@ -225,16 +227,17 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.unlimitedLiability"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_safekeeping_and_waiver_barriers_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.safekeeping_acceptance_and_wrongful_refusal_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-702-aufbewahrung-versiegelt",
+            "701-innkeeper-702-aufbewahrung-unversiegelt-spaetanzeige",
             "701-innkeeper-702-verweigerung-aufbewahrung",
             "701-innkeeper-701-regelfall-zimmer"
           ],
           "premises": [
-            "Übernahme zur Aufbewahrung oder gesetzlich unzulässige Ablehnung trotz bestehender Pflicht nach § 702 Abs. 3."
+            "Tatsächliche Übernahme zur Aufbewahrung oder gesetzlich unzulässige Ablehnung trotz bestehender Pflicht nach § 702 Abs. 3."
           ]
         },
         {
@@ -249,12 +252,13 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.dutyToAcceptSafekeeping"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_safekeeping_and_waiver_barriers_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.safekeeping_acceptance_and_wrongful_refusal_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-702-aufbewahrung-versiegelt",
-            "701-innkeeper-702-verweigerung-aufbewahrung"
+            "701-innkeeper-702-verweigerung-aufbewahrung",
+            "701-innkeeper-702-verweigerung-gewoehnliche-sache"
           ],
           "premises": [
             "Eigenschaft als Geld, Wertpapiere, Kostbarkeiten oder andere Wertsachen sowie Prüfung von Übermäßigkeit und Gefährlichkeit."
@@ -268,19 +272,20 @@
           "excerpt": "Er kann verlangen, dass sie in einem verschlossenen oder versiegelten Behältnis übergeben werden.",
           "status": "modeled",
           "leanRules": [
-            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.safekeepingAccepted",
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.wrongfulRefusalOfSafekeeping"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_safekeeping_and_waiver_barriers_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.safekeeping_acceptance_and_wrongful_refusal_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-702-aufbewahrung-versiegelt",
-            "701-innkeeper-702-verweigerung-aufbewahrung"
+            "701-innkeeper-702-aufbewahrung-unversiegelt-spaetanzeige",
+            "701-innkeeper-702-verweigerung-aufbewahrung",
+            "701-innkeeper-702-verweigerung-behaeltnis-fehlt"
           ],
           "premises": [
-            "Verlangen nach einem verschlossenen oder versiegelten Behältnis und Erfüllung durch den Gast."
+            "Verlangen nach einem verschlossenen oder versiegelten Behältnis als Ablehnungsrecht gegenüber dem Aufbewahrungsbegehren des Gastes."
           ]
         }
       ]
@@ -303,17 +308,18 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.recoverableLimitCents"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.statutory_cap_never_undercuts_effective_waiver",
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+            "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.recoverableLimitCents_at_least_capped_damage",
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_safekeeping_and_waiver_barriers_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.advance_waiver_scope_agreement_kind_form_and_post_loss_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-702a-erlass-ueber-hoechstbetrag",
-            "701-innkeeper-702a-erlass-grobe-fahrlaessigkeit",
-            "701-innkeeper-702a-erlass-formnichtig-agb"
+            "701-innkeeper-702a-totalerlass-individualabrede",
+            "701-innkeeper-702a-totalerlass-agb-unwirksam",
+            "701-innkeeper-702a-nachtraeglicher-erlass-offen"
           ],
           "premises": [
-            "Reichweite der Voraus-Verzichtserklärung gegenüber dem nach § 702 Abs. 1 geltenden Höchstbetrag."
+            "Reichweite und Vertragsart (Individualabrede vs. AGB) eines im Voraus vereinbarten Erlasses gegenüber dem Höchstbetrag nach § 702 Abs. 1; nachträglicher Erlass (§ 397 BGB) bleibt Anschlussfrage."
           ]
         },
         {
@@ -329,8 +335,8 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.effectiveExcessWaiver"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_safekeeping_and_waiver_barriers_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.advance_waiver_scope_agreement_kind_form_and_post_loss_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-702a-erlass-grobe-fahrlaessigkeit",
@@ -353,12 +359,13 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.effectiveExcessWaiver"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_and_waiver_barriers_preserve_minimum_cap",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.wrongful_refusal_of_valuables_beats_excessive_and_cap_waivers"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.unlimited_liability_safekeeping_and_waiver_barriers_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.advance_waiver_scope_agreement_kind_form_and_post_loss_boundaries"
           ],
           "caseIds": [
             "701-innkeeper-702a-erlass-ueber-hoechstbetrag",
-            "701-innkeeper-702a-erlass-formnichtig-agb"
+            "701-innkeeper-702a-erlass-formnichtig-agb",
+            "701-innkeeper-702a-erlass-muendlich-unwirksam"
           ],
           "premises": [
             "Schriftform der Verzichtserklärung des Gastes und Freiheit von anderen Bestimmungen im selben Dokument."
@@ -385,11 +392,12 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.claimSurvivesForCap"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_knowledge_and_innkeeper_lien_rules_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_knowledge_exception_and_innkeeper_lien_562_to_562d"
           ],
           "caseIds": [
             "701-innkeeper-703-verspaetete-anzeige-erloschen",
+            "701-innkeeper-703-ohne-kenntnis-erhalten",
             "701-innkeeper-701-regelfall-zimmer"
           ],
           "premises": [
@@ -408,11 +416,13 @@
             "GermanLegalLean.BGB.InnkeeperLiability.LodgingCase.claimPreservedUnder703Sentence2"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_knowledge_and_innkeeper_lien_rules_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.safekeeping_acceptance_and_wrongful_refusal_boundaries",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_knowledge_exception_and_innkeeper_lien_562_to_562d"
           ],
           "caseIds": [
             "701-innkeeper-703-verspaetete-anzeige-aufbewahrung",
+            "701-innkeeper-702-aufbewahrung-unversiegelt-spaetanzeige",
             "701-innkeeper-702a-erlass-ueber-hoechstbetrag"
           ],
           "premises": [
@@ -439,8 +449,8 @@
             "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.arose"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_knowledge_and_innkeeper_lien_rules_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_knowledge_exception_and_innkeeper_lien_562_to_562d"
           ],
           "caseIds": [
             "701-innkeeper-704-pfandrecht-entstanden",
@@ -459,25 +469,35 @@
           "status": "modeled",
           "leanRules": [
             "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.mayObjectToRemoval",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.removalPreservationGround",
             "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.preservedDespiteRemoval",
             "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.extinguishedByRemoval",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.mayPreventRemovalWithoutCourt",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.mayTakePossessionOnDeparture",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.mayReclaimForReturn",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.mayDemandPossessionAfterDeparture",
             "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.avertedBySecurity",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.itemReleasedBySecurity",
+            "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.noBlockingSecurity",
             "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.activeAndEnforceable",
             "GermanLegalLean.BGB.InnkeeperLiability.InnkeeperLien.blockedAgainstThirdPartyLevy"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_safekeeping_exception_and_innkeeper_lien_apply",
-            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_requires_neither_fault_nor_safekeeping_and_lien_obeys_562a_to_562d"
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.notice_extinction_knowledge_and_innkeeper_lien_rules_apply",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.notice_extinction_knowledge_exception_and_innkeeper_lien_562_to_562d"
           ],
           "caseIds": [
             "701-innkeeper-704-pfandrecht-entstanden",
             "701-innkeeper-704-unpfaendbare-sache",
+            "701-innkeeper-704-selbsthilfe-abreise",
+            "701-innkeeper-704-herausgabe-und-besitz-nach-entfernung",
             "701-innkeeper-704-sicherheit-wendets-ab",
+            "701-innkeeper-704-einzelsicherheit-werthoehe",
             "701-innkeeper-704-drittpfand-jahresgrenze",
             "701-innkeeper-704-gewoehnliche-entfernung"
           ],
           "premises": [
-            "Pfändbarkeit (§ 562 Abs. 1 Satz 2), Entfernung und Widerspruch (§ 562a), Monatsfrist nach Kenntnis (§ 562b), Abwendung durch Sicherheit (§ 562c) sowie Jahresgrenze bei Drittpfändung (§ 562d)."
+            "Pfändbarkeit (§ 562 Abs. 1 Satz 2), Entfernung und Widerspruch (§ 562a), Selbsthilfe und Herausgabe- bzw. Besitzanspruch mit Monatsfrist (§ 562b), Gesamtabwendung und Einzelfreigabe durch Sicherheit (§ 562c) sowie Jahresgrenze bei Drittpfändung (§ 562d)."
           ]
         }
       ]
