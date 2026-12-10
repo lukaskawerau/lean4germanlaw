@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": 1,
+  "id": "fractional-share-community",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FractionalShareCommunityCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.FractionalShareCommunity"
+  ],
+  "sections": [
+    {
+      "paragraph": "741",
+      "xmlDocumentId": "BJNR001950896BJNE076902377",
+      "sha256": "0d47b3a2404a6a213a052f0cf00d6766a4e68b46fb284fe73276c07cbcc975c2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.741.1.rules-on-fractional-community-apply-to-jointly-held-right",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Steht ein Recht mehreren gemeinschaftlich zu, so finden, sofern sich nicht aus dem Gesetz ein anderes ergibt, die Vorschriften der §§ 742 bis 758 Anwendung (Gemeinschaft nach Bruchteilen).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.distinctNames",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.wellFormed",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.scope",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.scopeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.joint_right_without_divergent_statute_opens_the_fractional_rules"
+          ],
+          "caseIds": [
+            "BRG-741-MITEIGENTUM-ANWENDBAR",
+            "BRG-741-ERBENGEMEINSCHAFT-GESAMTHAND",
+            "BRG-741-REGIME-UNGEKLAERT",
+            "BRG-742-ANTEILE-IM-ZWEIFEL-GLEICH"
+          ],
+          "premises": [
+            "Gegenstand und mindestens zwei eindeutig bezeichnete Teilhaber mit positiven Anteilen sind erfasst.",
+            "Dass das Recht den Teilhabern gemeinschaftlich zusteht und sich aus dem Gesetz nichts anderes ergibt (etwa eine Gesamthand), sind eigene Fallfeststellungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "742",
+      "xmlDocumentId": "BJNR001950896BJNE077002377",
+      "sha256": "04b6df23141bc68f062ce03555299e940e0ff5d57659dffa8b6a45002fea18eb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.742.1.equal-shares-in-doubt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Zweifel ist anzunehmen, dass den Teilhabern gleiche Anteile zustehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.ShareRecord.participants",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ShareRecord.isInDoubt",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.equalSharesRule",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.shareSources"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.equal_units_in_doubt",
+            "GermanLegalLean.BGB.FractionalShareCommunity.equal_shares_give_equal_portions",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.equal_shares_apply_only_while_the_shares_are_undetermined"
+          ],
+          "caseIds": [
+            "BRG-741-MITEIGENTUM-ANWENDBAR",
+            "BRG-742-ANTEILE-IM-ZWEIFEL-GLEICH",
+            "BRG-757-SACHMANGEL-NACH-ZUTEILUNG",
+            "BRG-757-ZUTEILUNGSEMPFAENGERIN-SELBST",
+            "BRG-757-KEIN-MANGEL"
+          ],
+          "premises": [
+            "Ungeklärte Anteile werden als eigener Befund erfasst; jeder Teilhaber erhält dann eine Anteilseinheit.",
+            "Festgestellte Anteile verdrängen die Zweifelsregel."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "743",
+      "xmlDocumentId": "BJNR001950896BJNE077102377",
+      "sha256": "5af8eb701286c59f1da72c390ac2d17cabeb07135b5983586e25109e73c2f894",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.743.1.1.fruits-in-proportion-to-share",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jedem Teilhaber gebührt ein seinem Anteil entsprechender Bruchteil der Früchte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.proportional",
+            "GermanLegalLean.BGB.FractionalShareCommunity.exactlyDivisible",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.total",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.unitsFor",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.unitsOf",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.quota",
+            "GermanLegalLean.BGB.FractionalShareCommunity.FruitClaim.share",
+            "GermanLegalLean.BGB.FractionalShareCommunity.FruitClaim.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.proportional_exact",
+            "GermanLegalLean.BGB.FractionalShareCommunity.proportional_mono",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.fruits_follow_the_share_size",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.equal_shares_apply_only_while_the_shares_are_undetermined"
+          ],
+          "caseIds": [
+            "BRG-742-ANTEILE-IM-ZWEIFEL-GLEICH",
+            "BRG-743-FRUECHTE-HAELFTIGE-TEILHABERIN",
+            "BRG-743-FRUECHTE-VIERTELANTEIL",
+            "BRG-743-FRUECHTE-NICHT-GLATT-TEILBAR",
+            "BRG-743-FRUECHTE-NICHTTEILHABERIN"
+          ],
+          "premises": [
+            "Die Früchte sind in ganzen Einheiten beziffert und stammen aus dem gemeinschaftlichen Gegenstand.",
+            "Lässt sich der anteilige Betrag nicht ohne Rundung in ganzen Einheiten darstellen, bleibt die Aufteilung offen."
+          ]
+        },
+        {
+          "id": "bgb.743.2.1.use-without-impairing-co-use",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Teilhaber ist zum Gebrauch des gemeinschaftlichen Gegenstands insoweit befugt, als nicht der Mitgebrauch der übrigen Teilhaber beeinträchtigt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.UseClaim.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.use_is_limited_by_the_co_use_of_the_others"
+          ],
+          "caseIds": [
+            "BRG-743-GEBRAUCH-OHNE-BEEINTRAECHTIGUNG",
+            "BRG-743-GEBRAUCH-BEEINTRAECHTIGT-MITGEBRAUCH",
+            "BRG-743-BEEINTRAECHTIGUNG-UNGEKLAERT"
+          ],
+          "premises": [
+            "Ob der konkrete Gebrauch den Mitgebrauch der übrigen Teilhaber beeinträchtigt, ist eine Fallfeststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "744",
+      "xmlDocumentId": "BJNR001950896BJNE077202377",
+      "sha256": "cb604a9f6c23728dd925838fd4b384e3392cc6871b72ba25d3e6d1e3fda0efa2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.744.1.1.administration-belongs-to-participants-jointly",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verwaltung des gemeinschaftlichen Gegenstands steht den Teilhabern gemeinschaftlich zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.allAmong",
+            "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationMeasure.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.necessary_preservation_needs_no_consent_but_ordinary_measures_need_everyone"
+          ],
+          "caseIds": [
+            "BRG-744-NOTWENDIGE-DACHABDICHTUNG",
+            "BRG-744-FASSADENANSTRICH-GEMEINSAM"
+          ],
+          "premises": [
+            "Gemeinschaftliche Verwaltung wird als Zustimmung aller Teilhaber zu der Maßnahme abgebildet; Mehrheitsbeschlüsse nach § 745 Abs. 1 sind gesondert modelliert."
+          ]
+        },
+        {
+          "id": "bgb.744.2.1.necessary-preservation-measure-without-consent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Teilhaber ist berechtigt, die zur Erhaltung des Gegenstands notwendigen Maßregeln ohne Zustimmung der anderen Teilhaber zu treffen; er kann verlangen, dass diese ihre Einwilligung zu einer solchen Maßregel im Voraus erteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationMeasure.preservation",
+            "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationMeasure.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.necessary_preservation_needs_no_consent_but_ordinary_measures_need_everyone"
+          ],
+          "caseIds": [
+            "BRG-744-NOTWENDIGE-DACHABDICHTUNG",
+            "BRG-744-FASSADENANSTRICH-GEMEINSAM"
+          ],
+          "premises": [
+            "Ob die Maßregel zur Erhaltung des Gegenstands notwendig ist, ist eine Fallfeststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "745",
+      "xmlDocumentId": "BJNR001950896BJNE077302377",
+      "sha256": "56b92e99386646b43e96fb573fa2d9a2362d6a3555fbb9ae414cedbc822cb1f2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.745.1.1.majority-resolution-on-proper-administration-and-use",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch Stimmenmehrheit kann eine der Beschaffenheit des gemeinschaftlichen Gegenstands entsprechende ordnungsmäßige Verwaltung und Benutzung beschlossen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.majority_is_counted_by_share_size_and_exact_half_fails",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.essential_change_and_usage_share_are_outside_the_majority_power"
+          ],
+          "caseIds": [
+            "BRG-745-MEHRHEIT-NACH-ANTEILEN",
+            "BRG-745-GENAU-DIE-HAELFTE",
+            "BRG-745-KOPFMEHRHEIT-OHNE-ANTEILSMEHRHEIT",
+            "BRG-745-WESENTLICHE-VERAENDERUNG",
+            "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG"
+          ],
+          "premises": [
+            "Ordnungsmäßigkeit und Entsprechung zur Beschaffenheit des Gegenstands sind Fallfeststellungen.",
+            "Formelle Beschlussanforderungen wie Ladung oder Anhörung der Minderheit sind nicht modelliert."
+          ]
+        },
+        {
+          "id": "bgb.745.1.2.majority-counted-by-share-size",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Stimmenmehrheit ist nach der Größe der Anteile zu berechnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.unitsFor",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.yesUnits",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.majority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.exact_half_is_no_majority",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.majority_is_counted_by_share_size_and_exact_half_fails"
+          ],
+          "caseIds": [
+            "BRG-745-MEHRHEIT-NACH-ANTEILEN",
+            "BRG-745-GENAU-DIE-HAELFTE",
+            "BRG-745-KOPFMEHRHEIT-OHNE-ANTEILSMEHRHEIT",
+            "BRG-745-WESENTLICHE-VERAENDERUNG",
+            "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG"
+          ],
+          "premises": [
+            "Stimmenmehrheit bedeutet mehr als die Hälfte aller Anteilseinheiten; genau die Hälfte genügt nicht.",
+            "Stimmen von Personen, die nicht Teilhaber sind, und doppelte Stimmabgaben zählen nicht."
+          ]
+        },
+        {
+          "id": "bgb.745.2.1.demand-for-equitable-administration-and-use",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Teilhaber kann, sofern nicht die Verwaltung und Benutzung durch Vereinbarung oder durch Mehrheitsbeschluss geregelt ist, eine dem Interesse aller Teilhaber nach billigem Ermessen entsprechende Verwaltung und Benutzung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationDemand.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.equitable_demand_requires_absence_of_a_regulation"
+          ],
+          "caseIds": [
+            "BRG-745-VERLANGEN-BILLIGES-ERMESSEN",
+            "BRG-745-VERLANGEN-BEREITS-GEREGELT",
+            "BRG-745-ERMESSEN-UNGEKLAERT"
+          ],
+          "premises": [
+            "Ob die verlangte Verwaltung und Benutzung nach billigem Ermessen dem Interesse aller Teilhaber entspricht, ist eine Fallfeststellung.",
+            "Ob Verwaltung und Benutzung bereits durch Vereinbarung oder Mehrheitsbeschluss geregelt sind, ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bgb.745.3.1.no-essential-change-by-resolution-or-demand",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine wesentliche Veränderung des Gegenstands kann nicht beschlossen oder verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.rules",
+            "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationDemand.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.essential_change_and_usage_share_are_outside_the_majority_power"
+          ],
+          "caseIds": [
+            "BRG-745-MEHRHEIT-NACH-ANTEILEN",
+            "BRG-745-GENAU-DIE-HAELFTE",
+            "BRG-745-KOPFMEHRHEIT-OHNE-ANTEILSMEHRHEIT",
+            "BRG-745-WESENTLICHE-VERAENDERUNG",
+            "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG",
+            "BRG-745-VERLANGEN-BILLIGES-ERMESSEN",
+            "BRG-745-VERLANGEN-BEREITS-GEREGELT",
+            "BRG-745-ERMESSEN-UNGEKLAERT"
+          ],
+          "premises": [
+            "Ob die Maßnahme den Gegenstand wesentlich verändert, ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bgb.745.3.2.usage-share-not-impaired-without-consent",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Recht des einzelnen Teilhabers auf einen seinem Anteil entsprechenden Bruchteil der Nutzungen kann nicht ohne seine Zustimmung beeinträchtigt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.impairedConsented",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Resolution.rules",
+            "GermanLegalLean.BGB.FractionalShareCommunity.AdministrationDemand.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.essential_change_and_usage_share_are_outside_the_majority_power"
+          ],
+          "caseIds": [
+            "BRG-745-MEHRHEIT-NACH-ANTEILEN",
+            "BRG-745-GENAU-DIE-HAELFTE",
+            "BRG-745-KOPFMEHRHEIT-OHNE-ANTEILSMEHRHEIT",
+            "BRG-745-WESENTLICHE-VERAENDERUNG",
+            "BRG-745-NUTZUNGSANTEIL-OHNE-ZUSTIMMUNG",
+            "BRG-745-NUTZUNGSANTEIL-MIT-ZUSTIMMUNG",
+            "BRG-745-VERLANGEN-BILLIGES-ERMESSEN",
+            "BRG-745-VERLANGEN-BEREITS-GEREGELT",
+            "BRG-745-ERMESSEN-UNGEKLAERT"
+          ],
+          "premises": [
+            "Die beeinträchtigten Teilhaber werden namentlich festgestellt; ihre Zustimmung zum Beschluss gilt als Zustimmung zur Beeinträchtigung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "746",
+      "xmlDocumentId": "BJNR001950896BJNE077402377",
+      "sha256": "796922a0fea8b20ee4deb6780d05f36179ada676ca5d25694a23c03f955dd81f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.746.1.administration-arrangement-binds-special-successor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben die Teilhaber die Verwaltung und Benutzung des gemeinschaftlichen Gegenstands geregelt, so wirkt die getroffene Bestimmung auch für und gegen die Sondernachfolger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.SuccessorBinding.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.administration_arrangement_binds_the_buyer_of_a_share"
+          ],
+          "caseIds": [
+            "BRG-746-SONDERNACHFOLGERIN-GEBUNDEN",
+            "BRG-746-KEINE-REGELUNG"
+          ],
+          "premises": [
+            "Die Regelung von Verwaltung und Benutzung und der Erwerb durch Sondernachfolge sind Fallfeststellungen.",
+            "Für Grundstücke verlangt § 1010 Abs. 1 zusätzlich die Eintragung im Grundbuch; diese Voraussetzung ist nicht Teil dieses Pakets."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "747",
+      "xmlDocumentId": "BJNR001950896BJNE077502377",
+      "sha256": "69d9e1867ce31dca6619db9b34a77d3c3a9f8eec8cd0903b9b9455d5aa06c2d9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.747.1.disposition-over-own-share",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Teilhaber kann über seinen Anteil verfügen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Disposition.ownShareRule",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Disposition.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.own_share_freely_but_whole_object_only_jointly"
+          ],
+          "caseIds": [
+            "BRG-747-ANTEIL-VERKAUFT"
+          ],
+          "premises": [
+            "Ein einzelner Teilhaber verfügt über seinen eigenen Anteil; die Wirksamkeit des Verfügungsgeschäfts im Übrigen ist nicht Teil dieses Pakets."
+          ]
+        },
+        {
+          "id": "bgb.747.2.disposition-over-whole-object-only-jointly",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Über den gemeinschaftlichen Gegenstand im Ganzen können die Teilhaber nur gemeinschaftlich verfügen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.allAmong",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Disposition.wholeObjectRule",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Disposition.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.all_refuted_of_mem",
+            "GermanLegalLean.BGB.FractionalShareCommunity.whole_disposition_requires_every_participant",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.own_share_freely_but_whole_object_only_jointly"
+          ],
+          "caseIds": [
+            "BRG-747-GANZES-OHNE-CEM",
+            "BRG-747-GANZES-GEMEINSAM"
+          ],
+          "premises": [
+            "Gemeinschaftliche Verfügung verlangt, dass jeder Teilhaber mitverfügt; Folgen einer Verfügung ohne alle Teilhaber (§§ 185, 932 ff.) sind nicht Teil dieses Pakets."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "748",
+      "xmlDocumentId": "BJNR001950896BJNE077602377",
+      "sha256": "f7a312a66bc2284508693c1849884ea531f35b7ce3cc135a983f6de228130603",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.748.1.burdens-and-costs-in-proportion-to-share",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Teilhaber ist den anderen Teilhabern gegenüber verpflichtet, die Lasten des gemeinschaftlichen Gegenstands sowie die Kosten der Erhaltung, der Verwaltung und einer gemeinschaftlichen Benutzung nach dem Verhältnis seines Anteils zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.proportional",
+            "GermanLegalLean.BGB.FractionalShareCommunity.exactlyDivisible",
+            "GermanLegalLean.BGB.FractionalShareCommunity.CostShare.share",
+            "GermanLegalLean.BGB.FractionalShareCommunity.CostShare.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.proportional_exact",
+            "GermanLegalLean.BGB.FractionalShareCommunity.proportional_mono",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.burdens_follow_the_share_and_exclude_sole_use"
+          ],
+          "caseIds": [
+            "BRG-748-GRUNDSTEUER-NACH-ANTEIL",
+            "BRG-748-KOSTEN-DER-ALLEINNUTZUNG"
+          ],
+          "premises": [
+            "Die Kostenart (Lasten, Erhaltung, Verwaltung, gemeinschaftliche Benutzung oder alleinige Benutzung) und ihr Bezug zum gemeinschaftlichen Gegenstand sind Fallfeststellungen.",
+            "Das Paket berechnet den Innenanteil; Erstattungs- oder Befreiungsansprüche nach Zahlung sind nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "749",
+      "xmlDocumentId": "BJNR001950896BJNE077702377",
+      "sha256": "33569a725ad793cbd5fa092b4d079e4466095813cd8e36ebb2c59afc52cbdd85",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.749.1.1.partition-demand-at-any-time",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Teilhaber kann jederzeit die Aufhebung der Gemeinschaft verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.exclusionInForce",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.participantGuard",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.temporary_exclusion_ends_at_agreed_time",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.partition_may_be_demanded_at_any_time_and_never_becomes_time_barred",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.agreed_exclusion_yields_only_to_an_important_ground"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+          ],
+          "premises": [
+            "Zeitpunkte sind geordnete Marken einer synthetischen Fallakte; ein Ausschluss auf Zeit wirkt bis vor die vereinbarte Endmarke, eine Kündigungsfrist bis vor Kündigungsmarke plus Frist."
+          ]
+        },
+        {
+          "id": "bgb.749.2.1.partition-despite-agreed-exclusion-for-important-ground",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Recht, die Aufhebung zu verlangen, durch Vereinbarung für immer oder auf Zeit ausgeschlossen, so kann die Aufhebung gleichwohl verlangt werden, wenn ein wichtiger Grund vorliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Exclusion.isExclusion",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.exclusionInForce",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.agreed_exclusion_yields_only_to_an_important_ground"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+          ],
+          "premises": [
+            "Ob ein wichtiger Grund vorliegt, ist eine Fallfeststellung; ein ungeklärter wichtiger Grund lässt die Ableitung offen."
+          ]
+        },
+        {
+          "id": "bgb.749.2.2.partition-without-agreed-notice-for-important-ground",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Unter der gleichen Voraussetzung kann, wenn eine Kündigungsfrist bestimmt wird, die Aufhebung ohne Einhaltung der Frist verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Exclusion.isNoticePeriod",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.exclusionInForce",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.agreed_exclusion_yields_only_to_an_important_ground"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+          ],
+          "premises": [
+            "Kündigungsmarke und Fristlänge sind festgestellt; ohne erklärte Kündigung gilt die Frist als nicht abgelaufen."
+          ]
+        },
+        {
+          "id": "bgb.749.3.1.agreement-contrary-to-partition-rules-void",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung, durch welche das Recht, die Aufhebung zu verlangen, diesen Vorschriften zuwider ausgeschlossen oder beschränkt wird, ist nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Exclusion.isAgreed",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.agreed_exclusion_yields_only_to_an_important_ground"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+          ],
+          "premises": [
+            "Modelliert ist der Fall, dass die Vereinbarung die Aufhebung auch bei wichtigem Grund ausschließt oder beschränkt; die Aufhebung aus wichtigem Grund bleibt dann möglich.",
+            "Ob die Nichtigkeit die übrige Ausschlussvereinbarung erfasst (§ 139), bleibt offen; der Ausschluss ohne wichtigen Grund wird weiter als wirksam behandelt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "750",
+      "xmlDocumentId": "BJNR001950896BJNE077802377",
+      "sha256": "e69523688165c2327df0f9213d1ad0b98037cb1c405091ef8ed6e8c01ad22861",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.750.1.temporary-exclusion-lapses-on-death-in-doubt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben die Teilhaber das Recht, die Aufhebung der Gemeinschaft zu verlangen, auf Zeit ausgeschlossen, so tritt die Vereinbarung im Zweifel mit dem Tode eines Teilhabers außer Kraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Exclusion.isTemporary",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.lapsedByDeath",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.exclusionInForce",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.permanent_exclusion_survives_death",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.only_a_temporary_exclusion_lapses_on_death_in_doubt"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+          ],
+          "premises": [
+            "Nur ein festgestellter abweichender Wille verdrängt die Zweifelsregel; ein unbekannter oder streitiger Wille lässt die Vereinbarung außer Kraft treten.",
+            "Ein Ausschluss für immer und eine bloße Kündigungsfrist fallen nicht unter § 750."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "751",
+      "xmlDocumentId": "BJNR001950896BJNE077902377",
+      "sha256": "ac9e17dede74bd975647b6c414760b5638c50129c9d1aba9bca088c9644c8a32",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.751.1.exclusion-or-notice-binds-special-successor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben die Teilhaber das Recht, die Aufhebung der Gemeinschaft zu verlangen, für immer oder auf Zeit ausgeschlossen oder eine Kündigungsfrist bestimmt, so wirkt die Vereinbarung auch für und gegen die Sondernachfolger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.successorSources",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.special_successor_is_bound_while_attaching_creditor_with_final_title_is_not"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+          ],
+          "premises": [
+            "Der Erwerb des Anteils durch Sondernachfolge ist festgestellt.",
+            "Für Grundstücke verlangt § 1010 Abs. 1 zusätzlich die Eintragung im Grundbuch; diese Voraussetzung ist nicht Teil dieses Pakets."
+          ]
+        },
+        {
+          "id": "bgb.751.2.attaching-creditor-may-demand-partition",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat ein Gläubiger die Pfändung des Anteils eines Teilhabers erwirkt, so kann er ohne Rücksicht auf die Vereinbarung die Aufhebung der Gemeinschaft verlangen, sofern der Schuldtitel nicht bloß vorläufig vollstreckbar ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.creditorGuard",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.special_successor_is_bound_while_attaching_creditor_with_final_title_is_not"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND",
+            "BRG-751-PFAENDUNG-ENDGUELTIGER-TITEL",
+            "BRG-751-PFAENDUNG-VORLAEUFIGER-TITEL"
+          ],
+          "premises": [
+            "Die erwirkte Pfändung und die Art der Vollstreckbarkeit des Titels sind Fallfeststellungen; das Pfändungsverfahren nach der ZPO ist nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "752",
+      "xmlDocumentId": "BJNR001950896BJNE078002377",
+      "sha256": "391736b60a4ddaf7e01d61848b94c9beb6e353a5156087ec5fee873d30d03be8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.752.1.partition-by-division-in-kind",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Aufhebung der Gemeinschaft erfolgt durch Teilung in Natur, wenn der gemeinschaftliche Gegenstand oder, falls mehrere Gegenstände gemeinschaftlich sind, diese sich ohne Verminderung des Wertes in gleichartige, den Anteilen der Teilhaber entsprechende Teile zerlegen lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.base",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.inKind",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.division_in_kind_precedes_sale_and_lots_need_equal_parts"
+          ],
+          "caseIds": [
+            "BRG-752-WEIN-IN-NATUR-UND-LOS",
+            "BRG-752-UNGLEICHE-TEILE",
+            "BRG-753-GRUNDSTUECK-ZWANGSVERSTEIGERUNG",
+            "BRG-753-BOOT-PFANDVERKAUF",
+            "BRG-753-DRITTVERAEUSSERUNG-UNSTATTHAFT",
+            "BRG-753-WIEDERHOLUNG-MISSLUNGEN",
+            "BRG-753-WIEDERHOLUNG-ERFOLGREICH",
+            "BRG-754-FORDERUNG-EINZIEHBAR",
+            "BRG-754-FORDERUNG-NOCH-NICHT-EINZIEHBAR"
+          ],
+          "premises": [
+            "Dass die Aufhebung verlangt und durchzuführen ist, und die Teilbarkeit ohne Wertminderung in gleichartige, den Anteilen entsprechende Teile sind Fallfeststellungen."
+          ]
+        },
+        {
+          "id": "bgb.752.2.equal-parts-allocated-by-lot",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Verteilung gleicher Teile unter die Teilhaber geschieht durch das Los.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.division_in_kind_precedes_sale_and_lots_need_equal_parts"
+          ],
+          "caseIds": [
+            "BRG-752-WEIN-IN-NATUR-UND-LOS",
+            "BRG-752-UNGLEICHE-TEILE",
+            "BRG-753-GRUNDSTUECK-ZWANGSVERSTEIGERUNG",
+            "BRG-753-BOOT-PFANDVERKAUF",
+            "BRG-753-DRITTVERAEUSSERUNG-UNSTATTHAFT",
+            "BRG-753-WIEDERHOLUNG-MISSLUNGEN",
+            "BRG-753-WIEDERHOLUNG-ERFOLGREICH",
+            "BRG-754-FORDERUNG-EINZIEHBAR",
+            "BRG-754-FORDERUNG-NOCH-NICHT-EINZIEHBAR"
+          ],
+          "premises": [
+            "Die Gleichheit der zu verteilenden Teile ist eine Fallfeststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "753",
+      "xmlDocumentId": "BJNR001950896BJNE078102377",
+      "sha256": "b97fe74f596b5364a74ce3b4f6d2f426cea73e471877008b80302e5e253994f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.753.1.1.partition-by-sale-and-division-of-proceeds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Teilung in Natur ausgeschlossen, so erfolgt die Aufhebung der Gemeinschaft durch Verkauf des gemeinschaftlichen Gegenstands nach den Vorschriften über den Pfandverkauf, bei Grundstücken durch Zwangsversteigerung und durch Teilung des Erlöses.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.saleRoute",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.sale_route_depends_on_object_and_third_party_bar",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.division_in_kind_precedes_sale_and_lots_need_equal_parts"
+          ],
+          "caseIds": [
+            "BRG-752-WEIN-IN-NATUR-UND-LOS",
+            "BRG-752-UNGLEICHE-TEILE",
+            "BRG-753-GRUNDSTUECK-ZWANGSVERSTEIGERUNG",
+            "BRG-753-BOOT-PFANDVERKAUF",
+            "BRG-753-DRITTVERAEUSSERUNG-UNSTATTHAFT",
+            "BRG-753-WIEDERHOLUNG-MISSLUNGEN",
+            "BRG-753-WIEDERHOLUNG-ERFOLGREICH",
+            "BRG-754-FORDERUNG-EINZIEHBAR",
+            "BRG-754-FORDERUNG-NOCH-NICHT-EINZIEHBAR"
+          ],
+          "premises": [
+            "Das Paket bestimmt nur den Verwertungsweg; Pfandverkauf (§§ 1235 ff.) und Zwangsversteigerung nach dem ZVG sind nicht modelliert.",
+            "Die Gegenstandsart (bewegliche Sache, Grundstück, Forderung) ist festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.753.1.2.auction-among-participants-if-third-party-sale-barred",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Veräußerung an einen Dritten unstatthaft, so ist der Gegenstand unter den Teilhabern zu versteigern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.barred",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.sale_route_depends_on_object_and_third_party_bar"
+          ],
+          "caseIds": [
+            "BRG-752-WEIN-IN-NATUR-UND-LOS",
+            "BRG-752-UNGLEICHE-TEILE",
+            "BRG-753-GRUNDSTUECK-ZWANGSVERSTEIGERUNG",
+            "BRG-753-BOOT-PFANDVERKAUF",
+            "BRG-753-DRITTVERAEUSSERUNG-UNSTATTHAFT",
+            "BRG-753-WIEDERHOLUNG-MISSLUNGEN",
+            "BRG-753-WIEDERHOLUNG-ERFOLGREICH",
+            "BRG-754-FORDERUNG-EINZIEHBAR",
+            "BRG-754-FORDERUNG-NOCH-NICHT-EINZIEHBAR"
+          ],
+          "premises": [
+            "Ob die Veräußerung an einen Dritten unstatthaft ist, ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bgb.753.2.1.repeat-failed-sale-and-cost-risk",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Versuch, den Gegenstand zu verkaufen, keinen Erfolg, so kann jeder Teilhaber die Wiederholung verlangen; er hat jedoch die Kosten zu tragen, wenn der wiederholte Versuch misslingt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.repeated_sale_costs_fall_on_the_requester_only_if_it_fails"
+          ],
+          "caseIds": [
+            "BRG-752-WEIN-IN-NATUR-UND-LOS",
+            "BRG-752-UNGLEICHE-TEILE",
+            "BRG-753-GRUNDSTUECK-ZWANGSVERSTEIGERUNG",
+            "BRG-753-BOOT-PFANDVERKAUF",
+            "BRG-753-DRITTVERAEUSSERUNG-UNSTATTHAFT",
+            "BRG-753-WIEDERHOLUNG-MISSLUNGEN",
+            "BRG-753-WIEDERHOLUNG-ERFOLGREICH",
+            "BRG-754-FORDERUNG-EINZIEHBAR",
+            "BRG-754-FORDERUNG-NOCH-NICHT-EINZIEHBAR"
+          ],
+          "premises": [
+            "Erfolglosigkeit des ersten und Misslingen des wiederholten Versuchs sind Fallfeststellungen; die Höhe der Kosten ist nicht beziffert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "754",
+      "xmlDocumentId": "BJNR001950896BJNE078202377",
+      "sha256": "29b8f1ff8ff857ee79578b3feefb10d3b5bafe18beb008309273045497c5354c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.754.1.sale-of-common-claim-only-before-collectible",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verkauf einer gemeinschaftlichen Forderung ist nur zulässig, wenn sie noch nicht eingezogen werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.collectible",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.saleRoute",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.collectible_claim_is_collected_not_sold"
+          ],
+          "caseIds": [
+            "BRG-752-WEIN-IN-NATUR-UND-LOS",
+            "BRG-752-UNGLEICHE-TEILE",
+            "BRG-753-GRUNDSTUECK-ZWANGSVERSTEIGERUNG",
+            "BRG-753-BOOT-PFANDVERKAUF",
+            "BRG-753-DRITTVERAEUSSERUNG-UNSTATTHAFT",
+            "BRG-753-WIEDERHOLUNG-MISSLUNGEN",
+            "BRG-753-WIEDERHOLUNG-ERFOLGREICH",
+            "BRG-754-FORDERUNG-EINZIEHBAR",
+            "BRG-754-FORDERUNG-NOCH-NICHT-EINZIEHBAR"
+          ],
+          "premises": [
+            "Die Einziehbarkeit der gemeinschaftlichen Forderung ist eine Fallfeststellung; die Regel greift nur, wenn eine Teilung in Natur ausgeschlossen ist."
+          ]
+        },
+        {
+          "id": "bgb.754.2.demand-joint-collection",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Einziehung möglich, so kann jeder Teilhaber gemeinschaftliche Einziehung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.collectible",
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionMethod.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.collectible_claim_is_collected_not_sold"
+          ],
+          "caseIds": [
+            "BRG-752-WEIN-IN-NATUR-UND-LOS",
+            "BRG-752-UNGLEICHE-TEILE",
+            "BRG-753-GRUNDSTUECK-ZWANGSVERSTEIGERUNG",
+            "BRG-753-BOOT-PFANDVERKAUF",
+            "BRG-753-DRITTVERAEUSSERUNG-UNSTATTHAFT",
+            "BRG-753-WIEDERHOLUNG-MISSLUNGEN",
+            "BRG-753-WIEDERHOLUNG-ERFOLGREICH",
+            "BRG-754-FORDERUNG-EINZIEHBAR",
+            "BRG-754-FORDERUNG-NOCH-NICHT-EINZIEHBAR"
+          ],
+          "premises": [
+            "Die Einziehbarkeit der gemeinschaftlichen Forderung ist eine Fallfeststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "755",
+      "xmlDocumentId": "BJNR001950896BJNE078302377",
+      "sha256": "35141ee28945286765cf33f8a1d433549682d51d684cd65060957bf9913b2dec",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.755.1.1.joint-debt-settled-from-common-object",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haften die Teilhaber als Gesamtschuldner für eine Verbindlichkeit, die sie in Gemäßheit des § 748 nach dem Verhältnis ihrer Anteile zu erfüllen haben oder die sie zum Zwecke der Erfüllung einer solchen Verbindlichkeit eingegangen sind, so kann jeder Teilhaber bei der Aufhebung der Gemeinschaft verlangen, dass die Schuld aus dem gemeinschaftlichen Gegenstand berichtigt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.JointDebt.base",
+            "GermanLegalLean.BGB.FractionalShareCommunity.JointDebt.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.joint_debts_from_748_are_paid_out_of_the_common_object"
+          ],
+          "caseIds": [
+            "BRG-755-DACHDARLEHEN-AUS-GEGENSTAND",
+            "BRG-755-SCHULD-OHNE-748-BEZUG"
+          ],
+          "premises": [
+            "Gesamtschuldnerische Haftung, Bezug zu § 748 und das Verlangen bei der Aufhebung sind Fallfeststellungen."
+          ]
+        },
+        {
+          "id": "bgb.755.2.1.joint-debt-claim-against-special-successor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch kann auch gegen die Sondernachfolger geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.JointDebt.rules",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.successorGuard",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.joint_debts_from_748_are_paid_out_of_the_common_object",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.participant_claim_reaches_the_special_successor"
+          ],
+          "caseIds": [
+            "BRG-755-DACHDARLEHEN-AUS-GEGENSTAND",
+            "BRG-755-SCHULD-OHNE-748-BEZUG",
+            "BRG-756-VORSCHUSS-INNERHALB-DES-ANTEILS",
+            "BRG-756-FORDERUNG-UEBERSTEIGT-ANTEIL",
+            "BRG-756-PRIVATDARLEHEN",
+            "BRG-756-GEGEN-SONDERNACHFOLGERIN",
+            "BRG-756-SONDERNACHFOLGE-NICHT-BELEGT"
+          ],
+          "premises": [
+            "Der Erwerb des Anteils durch Sondernachfolge ist festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.755.3.1.sale-for-joint-debt-under-753",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit zur Berichtigung der Schuld der Verkauf des gemeinschaftlichen Gegenstands erforderlich ist, hat der Verkauf nach § 753 zu erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.JointDebt.rules",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.joint_debts_from_748_are_paid_out_of_the_common_object",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.participant_claims_are_paid_from_the_debtor_portion_up_to_its_value"
+          ],
+          "caseIds": [
+            "BRG-755-DACHDARLEHEN-AUS-GEGENSTAND",
+            "BRG-755-SCHULD-OHNE-748-BEZUG",
+            "BRG-756-VORSCHUSS-INNERHALB-DES-ANTEILS",
+            "BRG-756-FORDERUNG-UEBERSTEIGT-ANTEIL",
+            "BRG-756-PRIVATDARLEHEN",
+            "BRG-756-GEGEN-SONDERNACHFOLGERIN",
+            "BRG-756-SONDERNACHFOLGE-NICHT-BELEGT"
+          ],
+          "premises": [
+            "Die Erforderlichkeit des Verkaufs ist eine Fallfeststellung; der Verkaufsweg selbst folgt den Regeln zu § 753."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "756",
+      "xmlDocumentId": "BJNR001950896BJNE078402377",
+      "sha256": "bea91bb97742b29d8d29de87772b01f002893b5796ca60ae9721b96dad8ebac0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.756.1.participant-claim-settled-from-debtor-portion",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat ein Teilhaber gegen einen anderen Teilhaber eine Forderung, die sich auf die Gemeinschaft gründet, so kann er bei der Aufhebung der Gemeinschaft die Berichtigung seiner Forderung aus dem auf den Schuldner entfallenden Teil des gemeinschaftlichen Gegenstands verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.shareHolder",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.debtorPortion",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.settlement",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.base",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.participant_debt_settlement_bounded",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.participant_claims_are_paid_from_the_debtor_portion_up_to_its_value"
+          ],
+          "caseIds": [
+            "BRG-756-VORSCHUSS-INNERHALB-DES-ANTEILS",
+            "BRG-756-FORDERUNG-UEBERSTEIGT-ANTEIL",
+            "BRG-756-PRIVATDARLEHEN",
+            "BRG-756-GEGEN-SONDERNACHFOLGERIN",
+            "BRG-756-SONDERNACHFOLGE-NICHT-BELEGT"
+          ],
+          "premises": [
+            "Wert oder Erlös des gemeinschaftlichen Gegenstands ist in ganzen Einheiten beziffert; berichtigt wird höchstens die Forderung und höchstens der Teil des Schuldners.",
+            "Dass sich die Forderung auf die Gemeinschaft gründet, ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bgb.756.2.participant-claim-applies-755-2-and-3",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 755 Abs. 2, 3 findet Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.successorGuard",
+            "GermanLegalLean.BGB.FractionalShareCommunity.ParticipantDebt.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.participant_claim_reaches_the_special_successor",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.participant_claims_are_paid_from_the_debtor_portion_up_to_its_value"
+          ],
+          "caseIds": [
+            "BRG-756-VORSCHUSS-INNERHALB-DES-ANTEILS",
+            "BRG-756-FORDERUNG-UEBERSTEIGT-ANTEIL",
+            "BRG-756-PRIVATDARLEHEN",
+            "BRG-756-GEGEN-SONDERNACHFOLGERIN",
+            "BRG-756-SONDERNACHFOLGE-NICHT-BELEGT"
+          ],
+          "premises": [
+            "Der Sondernachfolger hält den früheren Anteil des Schuldners; der Erwerb durch Sondernachfolge ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "757",
+      "xmlDocumentId": "BJNR001950896BJNE078502377",
+      "sha256": "052091464ac11c9c52b6acdd69961152202985b3a814af5860488cfee808390b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.757.1.pro-rata-warranty-like-seller-on-allocation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird bei der Aufhebung der Gemeinschaft ein gemeinschaftlicher Gegenstand einem der Teilhaber zugeteilt, so hat wegen eines Mangels im Recht oder wegen eines Mangels der Sache jeder der übrigen Teilhaber zu seinem Anteil in gleicher Weise wie ein Verkäufer Gewähr zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.Community.quota",
+            "GermanLegalLean.BGB.FractionalShareCommunity.Warranty.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.all_refuted_of_mem",
+            "GermanLegalLean.BGB.FractionalShareCommunity.allocatee_owes_itself_no_warranty",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.other_participants_warrant_pro_rata_but_not_the_allocatee"
+          ],
+          "caseIds": [
+            "BRG-757-SACHMANGEL-NACH-ZUTEILUNG",
+            "BRG-757-ZUTEILUNGSEMPFAENGERIN-SELBST",
+            "BRG-757-KEIN-MANGEL"
+          ],
+          "premises": [
+            "Zuteilung bei der Aufhebung und Art des Mangels sind Fallfeststellungen; die Rechtsbehelfe des Käufers (§§ 437 ff.) sind nicht modelliert, ausgegeben wird die Haftungsquote."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "758",
+      "xmlDocumentId": "BJNR001950896BJNE078602377",
+      "sha256": "7c03eb07728a8b57ee2e173725187f65431b330af379157ff7d1565f2550ba6a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.758.1.partition-claim-not-subject-to-limitation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch auf Aufhebung der Gemeinschaft unterliegt nicht der Verjährung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.PartitionDemand.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalShareCommunity.partition_claim_independent_of_elapsed_time",
+            "GermanLegalLean.BGB.FractionalShareCommunityCases.partition_may_be_demanded_at_any_time_and_never_becomes_time_barred"
+          ],
+          "caseIds": [
+            "BRG-749-AUFHEBUNG-JEDERZEIT",
+            "BRG-749-AUSSCHLUSS-OHNE-WICHTIGEN-GRUND",
+            "BRG-749-AUSSCHLUSS-WICHTIGER-GRUND",
+            "BRG-749-WICHTIGER-GRUND-UNGEKLAERT",
+            "BRG-749-KUENDIGUNGSFRIST-WICHTIGER-GRUND",
+            "BRG-749-KUENDIGUNGSFRIST-ABGELAUFEN",
+            "BRG-749-AUSSCHLUSS-AUF-ZEIT-ABGELAUFEN",
+            "BRG-749-KLAUSEL-GEGEN-WICHTIGEN-GRUND",
+            "BRG-750-TOD-BEENDET-AUSSCHLUSS-AUF-ZEIT",
+            "BRG-750-ABWEICHENDER-WILLE",
+            "BRG-750-AUSSCHLUSS-FUER-IMMER-UND-TOD",
+            "BRG-751-SONDERNACHFOLGERIN-OHNE-GRUND",
+            "BRG-751-SONDERNACHFOLGERIN-WICHTIGER-GRUND"
+          ],
+          "premises": [
+            "Erfasst ist nur der Anspruch auf Aufhebung; Ansprüche aus der durchgeführten Teilung können verjähren und sind nicht Teil dieses Pakets."
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Das Paket modelliert §§ 741–758 BGB als eigenständige Gemeinschaft nach Bruchteilen. Sonderregeln für Miteigentum (§§ 1008–1011), Wohnungseigentum (WEG), Gesamthandsgemeinschaften und die Verweisungen aus dem Erbrecht (§§ 2038, 2042) sind nicht Teil dieses Pakets.",
+    "Anteile werden als ganze Einheiten über einem gemeinsamen Nenner erfasst. Anteilige Beträge werden nur ausgegeben, wenn sie ohne Rundung in ganzen Einheiten darstellbar sind; sonst bleibt die Aufteilung offen.",
+    "Unbestimmte Rechtsbegriffe und Wertungen bleiben ausdrückliche Fallfeststellungen: ordnungsmäßige Verwaltung, billiges Ermessen, wesentliche Veränderung, Beeinträchtigung des Mitgebrauchs oder des Nutzungsanteils, notwendige Erhaltungsmaßregel, wichtiger Grund, Teilbarkeit in Natur ohne Wertminderung, Unstatthaftigkeit der Drittveräußerung und Einziehbarkeit einer Forderung.",
+    "Verfahrensrecht und Anschlussnormen werden nicht ausgewertet: Pfandverkauf (§§ 1235 ff.), ZVG, Pfändung nach der ZPO, Kaufgewährleistung (§§ 437 ff.), Verfügungen Nichtberechtigter und die Teilnichtigkeit nach § 139.",
+    "Zeitpunkte sind geordnete Marken einer synthetischen Fallakte. Die zeitliche Anwendbarkeit der gepinnten Fassung auf einen realen Fall ist nicht geprüft.",
+    "Die Modellierung ist nicht fachjuristisch validiert. Sie wurde von Claude Opus 5.5 (Anthropic) erstellt und nur durch die lokal ausgeführten automatischen Prüfungen abgesichert."
+  ]
+}

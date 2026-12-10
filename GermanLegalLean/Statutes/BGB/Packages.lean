@@ -301,6 +301,7 @@ import GermanLegalLean.Statutes.BGB.Obligations
 import GermanLegalLean.Statutes.BGB.OwnershipClaims
 import GermanLegalLean.Statutes.BGB.OwnershipExpenseClaims
 import GermanLegalLean.Statutes.BGB.OwnershipProtectionAndCoownership
+import GermanLegalLean.Statutes.BGB.FractionalShareCommunityCases
 import GermanLegalLean.Statutes.BGB.PerformanceBreach
 import GermanLegalLean.Statutes.BGB.PerformanceDetermination
 import GermanLegalLean.Statutes.BGB.PerformanceRescission
@@ -774,6 +775,7 @@ def packages : List Package := [
   MovablesTitle.package, ShipGoodFaithAcquisition.package, AcquisitivePrescription.package, AccessionAndProcessing.package, AcquisitionOfProducts.package,
   AppropriationAndAbandonment.package, FindAndCustody.package, FindCompletion.package,
   OwnershipClaims.package, OwnershipExpenseClaims.package, OwnershipProtectionAndCoownership.package,
+  FractionalShareCommunityCases.package,
   LandEasements.package, UsufructEstablishmentAndDuties.package, UsufructDutiesAndEnd.package,
   UsufructTransferAndSpecialCases.package, UsufructOfRights.package, UsufructOfAssetsAndInheritances.package,
   PersonalServitudeAndResidence.package, RealRightOfPreemption.package, RealCharges.package,
