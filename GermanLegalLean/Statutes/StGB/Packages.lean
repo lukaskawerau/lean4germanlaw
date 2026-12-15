@@ -9,6 +9,7 @@ import GermanLegalLean.Statutes.StGB.CommercialCorruption
 import GermanLegalLean.Statutes.StGB.CommitmentOrders
 import GermanLegalLean.Statutes.StGB.Concurrence
 import GermanLegalLean.Statutes.StGB.Confiscation
+import GermanLegalLean.Statutes.StGB.Counterfeiting
 import GermanLegalLean.Statutes.StGB.Definitions
 import GermanLegalLean.Statutes.StGB.CriminalComplaint
 import GermanLegalLean.Statutes.StGB.DataOffences
@@ -105,6 +106,7 @@ def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpab
   PersonalConcepts.package,
   Sentencing.package,
   Suspension.package,
-  TerritorialScope.package]
+  TerritorialScope.package,
+  Counterfeiting.package]
 
 end GermanLegalLean.StGB
