@@ -9,9 +9,12 @@ import GermanLegalLean.Statutes.StGB.CommercialCorruption
 import GermanLegalLean.Statutes.StGB.CommitmentOrders
 import GermanLegalLean.Statutes.StGB.Concurrence
 import GermanLegalLean.Statutes.StGB.Confiscation
+import GermanLegalLean.Statutes.StGB.Counterfeiting
 import GermanLegalLean.Statutes.StGB.Definitions
+import GermanLegalLean.Statutes.StGB.DocumentForgery
 import GermanLegalLean.Statutes.StGB.CriminalComplaint
 import GermanLegalLean.Statutes.StGB.DataOffences
+import GermanLegalLean.Statutes.StGB.DefamationTwo
 import GermanLegalLean.Statutes.StGB.DrivingBan
 import GermanLegalLean.Statutes.StGB.ElectionOffences
 import GermanLegalLean.Statutes.StGB.Embezzlement
@@ -49,6 +52,7 @@ import GermanLegalLean.Statutes.StGB.NationalDefence
 import GermanLegalLean.Statutes.StGB.OmissionAgencyAndParliament
 import GermanLegalLean.Statutes.StGB.Participation
 import GermanLegalLean.Statutes.StGB.ObtainingServices
+import GermanLegalLean.Statutes.StGB.OfficeOffences
 import GermanLegalLean.Statutes.StGB.Obstruction
 import GermanLegalLean.Statutes.StGB.PerjuryOffences
 import GermanLegalLean.Statutes.StGB.PrivacyOffences
@@ -64,6 +68,7 @@ import GermanLegalLean.Statutes.StGB.Robbery
 import GermanLegalLean.Statutes.StGB.Sabotage
 import GermanLegalLean.Statutes.StGB.SelfDefenceAndNecessity
 import GermanLegalLean.Statutes.StGB.SentencingThresholds
+import GermanLegalLean.Statutes.StGB.StateAuthority
 import GermanLegalLean.Statutes.StGB.StateProtection
 import GermanLegalLean.Statutes.StGB.StateProtectionFour
 import GermanLegalLean.Statutes.StGB.StateProtectionThree
@@ -105,6 +110,11 @@ def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpab
   PersonalConcepts.package,
   Sentencing.package,
   Suspension.package,
-  TerritorialScope.package]
+  TerritorialScope.package,
+  Counterfeiting.package,
+  DocumentForgery.package,
+  StateAuthority.package,
+  DefamationTwo.package,
+  OfficeOffences.package]
 
 end GermanLegalLean.StGB
